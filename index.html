@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>משימת המיליון של אלישבע ובניה 💍</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Heebo & Rubik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800;900&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4ec 45%, #fff9e6 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Rubik', sans-serif;
+        }
+        .gold-gradient {
+            background: linear-gradient(90deg, #d97706, #f59e0b, #fbbf24, #d97706);
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.93);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(251, 191, 36, 0.35);
+            box-shadow: 0 10px 30px -5px rgba(219, 39, 119, 0.12);
+        }
+        #gameCanvas {
+            touch-action: manipulation;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        @keyframes levelBannerPop {
+            0% { transform: translate(-50%, -20px) scale(0.85); opacity: 0; }
+            15% { transform: translate(-50%, 0) scale(1.04); opacity: 1; }
+            85% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -15px) scale(0.95); opacity: 0; }
+        }
+        .level-banner-anim {
+            animation: levelBannerPop 2.8s ease-in-out forwards;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff1f2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f472b6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-8">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50 hidden transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-6 py-3 rounded-full shadow-2xl border-2 border-amber-400 flex items-center gap-2 text-sm sm:text-base font-bold">
+            <span id="toastIcon">✨</span>
+            <span id="toastMsg">הודעה</span>
+        </div>
+    </div>
+
+    <!-- Player Name Entry Modal -->
+    <div id="nameModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full text-center relative overflow-hidden">
+            <div class="text-5xl mb-3">👰🏻‍♀️💍</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-pink-600 mb-2">ברוכה הבאה למשימה!</h2>
+            <p class="text-slate-600 mb-5 text-sm sm:text-base leading-relaxed">
+                הכניסי את השם שלך כדי שכל המטבעות שתאספי יתווספו אונליין לקופה המשותפת של <strong>אלישבע ובניה</strong> ויופיעו מיד אצל כל החברות!
+            </p>
+            <input type="text" id="playerNameInput" maxlength="24" placeholder="השם שלך (למשל: אפרת גואטה)"
+                class="w-full px-4 py-3.5 rounded-2xl border-2 border-pink-300 focus:border-amber-500 focus:outline-none text-center text-lg font-bold mb-4 bg-white shadow-inner">
+            <button type="button" id="saveNameBtn"
+                class="w-full py-3.5 rounded-2xl gold-gradient text-white font-black text-lg shadow-lg hover:scale-[1.02] active:scale-95 transition transform cursor-pointer">
+                יאללה, מתחילות לצבור! ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- Cloud Sync Setup & Export Modal -->
+    <div id="cloudModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-card rounded-3xl p-6 sm:p-7 max-w-lg w-full text-right relative">
+            <button type="button" id="closeCloudModalBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-pink-100 text-pink-700 font-bold hover:bg-pink-200 cursor-pointer">✕</button>
+            <div class="text-center mb-4">
+                <div class="text-4xl mb-1">🌐☁️</div>
+                <h2 class="text-xl sm:text-2xl font-black text-sky-700">חיבור אונליין לכל החברות יחד</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                    כדי שכל 50–60 הבנות יראו אחת את השנייה בזמן אמת מכל טלפון ומחשב, הדביקי כאן כתובת Firebase Realtime Database חינמית:
+                </p>
+            </div>
+
+            <div class="bg-sky-50/90 border border-sky-200 rounded-2xl p-3.5 text-xs text-slate-700 space-y-1.5 mb-4">
+                <div class="font-black text-sky-800">איך מקבלים כתובת בחינם ב-30 שניות?</div>
+                <div>1. נכנסים ל-<strong>console.firebase.google.com</strong> ויוצרים פרויקט.</div>
+                <div>2. בתפריט בוחרים <strong>Build &rarr; Realtime Database &rarr; Create Database</strong> ובוחרים <strong>Start in test mode</strong>.</div>
+                <div>3. מעתיקים את הקישור הכחול למעלה (שמסתיים ב-<code>firebaseio.com</code>) ומדביקים כאן:</div>
+            </div>
+
+            <label class="block text-xs font-bold text-slate-700 mb-1">כתובת מסד הנתונים (Firebase URL):</label>
+            <input type="url" id="firebaseUrlInput" dir="ltr" placeholder="https://your-project-default-rtdb.firebaseio.com/"
+                class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-sky-300 focus:border-sky-500 focus:outline-none text-sm font-mono bg-white mb-3">
+
+            <div class="flex flex-col sm:flex-row gap-2">
+                <button type="button" id="saveFirebaseUrlBtn" class="flex-1 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black text-sm shadow transition cursor-pointer">
+                    שמרי והתחברי אונליין ✅
+                </button>
+                <button type="button" id="downloadConfiguredBtn" class="flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow transition cursor-pointer">
+                    📥 הורידי קובץ מוכן לשליחה לחברות (index.html)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Player Name Modal -->
+    <div id="deleteConfirmModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-card rounded-3xl p-6 max-w-sm w-full text-center relative">
+            <div class="text-4xl mb-2">🗑️</div>
+            <h3 class="text-xl font-black text-rose-600 mb-2">למחוק את השם שלך מהלוח?</h3>
+            <p class="text-slate-600 text-sm mb-5 leading-relaxed">
+                פעולה זו תסיר את שמך ואת הניקוד שלך מטבלת האלופות של כולן, ותאפשר לך להזין שם חדש.
+            </p>
+            <div class="flex gap-2">
+                <button type="button" id="confirmDeleteNameBtn" class="flex-1 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm shadow transition cursor-pointer">
+                    כן, מחקי מהלוח
+                </button>
+                <button type="button" id="cancelDeleteNameBtn" class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
+                    ביטול
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Victory / 1,000,000 Certificate Modal -->
+    <div id="certificateModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-gradient-to-b from-amber-50 via-white to-pink-50 border-4 border-amber-400 rounded-3xl p-6 sm:p-8 max-w-lg w-full text-center shadow-2xl relative">
+            <button type="button" id="closeCertBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-pink-100 text-pink-700 font-bold hover:bg-pink-200 cursor-pointer">✕</button>
+            <div class="text-5xl mb-2">👑💍🥂</div>
+            <div class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs mb-2">תעודת הוקרה רשמית</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-amber-600 mb-3">
+                הגענו למיליון מטבעות!
+            </h2>
+            <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4 font-medium">
+                לכבוד החתונה של <strong>אלישבע ובניה</strong> ב-<strong>15.03.2027</strong>,<br>
+                כל החברות התגייסו באהבה, קפצו מעל כל המכשולים והוכיחו שאין על החברות של הכלה!
+            </p>
+            <div class="bg-white/90 rounded-2xl p-4 border border-amber-200 mb-5">
+                <div class="text-xs text-slate-500 font-bold">סך הקופה המשותפת שנאספה</div>
+                <div id="certTotalCoins" class="text-3xl font-black text-amber-600 mt-1">1,000,000 🪙</div>
+            </div>
+            <button type="button" id="certShareBtn" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base shadow-lg transition cursor-pointer">
+                שתפי את הניצחון עם החברות 📲
+            </button>
+        </div>
+    </div>
+
+    <!-- Wishes Modal (קיר ברכות לאלישבע ובניה) -->
+    <div id="wishModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-card rounded-3xl p-6 sm:p-7 max-w-md w-full text-center relative">
+            <button type="button" id="closeWishModalBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-pink-100 text-pink-700 font-bold hover:bg-pink-200 cursor-pointer">✕</button>
+            <div class="text-4xl mb-2">💌💍</div>
+            <h2 class="text-2xl font-black text-pink-600 mb-1">כתבי ברכה לאלישבע ובניה!</h2>
+            <p class="text-slate-600 text-xs sm:text-sm mb-4">הברכה שלך תופיע מיד אונליין על קיר הברכות של כל החברות ✨</p>
+
+            <div class="space-y-3 text-right">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">השם שלך:</label>
+                    <input type="text" id="wishAuthorInput" maxlength="25" placeholder="איך תרצי לחתום?"
+                        class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-pink-200 focus:border-amber-500 focus:outline-none text-sm font-bold bg-white">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">בחרי אימוג'י חגיגי:</label>
+                    <div id="emojiSelector" class="flex justify-between gap-1 bg-pink-50/80 p-2 rounded-2xl border border-pink-200">
+                        <button type="button" class="emoji-opt text-2xl p-1.5 rounded-xl bg-white shadow-sm ring-2 ring-pink-500 cursor-pointer" data-emoji="💍">💍</button>
+                        <button type="button" class="emoji-opt text-2xl p-1.5 rounded-xl hover:bg-white transition cursor-pointer" data-emoji="🥂">🥂</button>
+                        <button type="button" class="emoji-opt text-2xl p-1.5 rounded-xl hover:bg-white transition cursor-pointer" data-emoji="👰🏻‍♀️">👰🏻‍♀️</button>
+                        <button type="button" class="emoji-opt text-2xl p-1.5 rounded-xl hover:bg-white transition cursor-pointer" data-emoji="💖">💖</button>
+                        <button type="button" class="emoji-opt text-2xl p-1.5 rounded-xl hover:bg-white transition cursor-pointer" data-emoji="💐">💐</button>
+                        <button type="button" class="emoji-opt text-2xl p-1.5 rounded-xl hover:bg-white transition cursor-pointer" data-emoji="🥳">🥳</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">הברכה שלך:</label>
+                    <textarea id="wishTextInput" rows="3" maxlength="240" placeholder="מזל טוב אלישבע ובניה היקרים! מאחלת לכם..."
+                        class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-pink-200 focus:border-amber-500 focus:outline-none text-sm font-medium bg-white resize-none"></textarea>
+                </div>
+
+                <button type="button" id="submitWishBtn" class="w-full py-3 rounded-2xl gold-gradient text-white font-black text-base shadow-lg hover:scale-[1.02] active:scale-95 transition cursor-pointer">
+                    פרסמי ברכה לקיר ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 space-y-4 sm:space-y-6">
+
+        <!-- Top Online Status & Cloud Sync Bar -->
+        <div class="glass-card rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+                <span id="cloudStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span id="cloudStatusText" class="font-extrabold text-slate-700">מצב משחק פעיל (מוכן לשיתוף)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="openCloudModalBtn" class="px-3 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold transition cursor-pointer">
+                    🌐 חיבור אונליין לכולן
+                </button>
+                <button type="button" id="quickDownloadBtn" class="px-3 py-1.5 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold transition cursor-pointer">
+                    📥 הורידי קובץ מוכן לחברות
+                </button>
+            </div>
+        </div>
+
+        <!-- Header & Opening Slogan -->
+        <header class="glass-card rounded-3xl p-4 sm:p-6 text-center relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex flex-wrap items-center gap-1.5 bg-pink-100/80 px-3 py-1.5 rounded-full border border-pink-200">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" title="מחוברת אונליין"></span>
+                    <span class="text-xs sm:text-sm font-bold text-pink-800">שחקנית: <span id="currentPlayerDisplay" class="underline">אורחת</span></span>
+                    <button type="button" id="changeNameBtn" class="text-xs bg-white px-2.5 py-0.5 rounded-full text-pink-600 font-bold hover:bg-pink-50 border border-pink-200 cursor-pointer">החלפי שם</button>
+                    <button type="button" id="deleteMyNameHeaderBtn" class="text-xs bg-rose-50 px-2.5 py-0.5 rounded-full text-rose-600 font-bold hover:bg-rose-100 border border-rose-200 hidden cursor-pointer" title="מחקי את השם שלי מהלוח">🗑️ מחקי את השם מהלוח</button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="openWishModalBtn" class="px-4 py-2 rounded-full bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5 transition active:scale-95 cursor-pointer">
+                        <span>💌</span>
+                        <span>כתבי ברכה לאלישבע</span>
+                    </button>
+                    <button type="button" id="soundToggleBtn" class="px-3 py-2 rounded-full bg-amber-100 text-amber-800 hover:bg-amber-200 transition text-xs sm:text-sm font-bold cursor-pointer" title="השתק / הפעל צלילים">
+                        🔊 צליל פעיל
+                    </button>
+                    <button type="button" id="shareInviteBtn" class="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5 transition active:scale-95 cursor-pointer">
+                        <span>📲</span>
+                        <span>שתפי קישור וקוד (אלישבע2027)</span>
+                    </button>
+                </div>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-l from-pink-600 via-rose-500 to-amber-600 mb-2">
+                משימת המיליון של אלישבע ובניה 💍
+            </h1>
+            <p class="text-slate-700 font-bold text-sm sm:text-lg max-w-3xl mx-auto leading-snug bg-amber-50/90 px-4 py-2.5 rounded-2xl border border-amber-200/80">
+                "אלישבע ובניה מתחתנים! כל החברות מתגייסות יחד למשימת המיליון — אוספות מטבעות באהבה עד היום הגדול!"
+            </p>
+
+            <!-- Live Countdown to 15.03.2027 -->
+            <div class="mt-4">
+                <div class="text-xs font-extrabold text-pink-700 uppercase tracking-wide mb-1.5">⏳ ספירה לאחור לחופה — 15.03.2027</div>
+                <div class="grid grid-cols-4 gap-2 max-w-md mx-auto">
+                    <div class="bg-white rounded-2xl p-2 shadow-sm border border-pink-100">
+                        <div id="cdDays" class="text-xl sm:text-2xl font-black text-pink-600">00</div>
+                        <div class="text-[11px] font-bold text-slate-500">ימים</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-2 shadow-sm border border-pink-100">
+                        <div id="cdHours" class="text-xl sm:text-2xl font-black text-pink-600">00</div>
+                        <div class="text-[11px] font-bold text-slate-500">שעות</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-2 shadow-sm border border-pink-100">
+                        <div id="cdMinutes" class="text-xl sm:text-2xl font-black text-pink-600">00</div>
+                        <div class="text-[11px] font-bold text-slate-500">דקות</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-2 shadow-sm border border-pink-100">
+                        <div id="cdSeconds" class="text-xl sm:text-2xl font-black text-amber-600">00</div>
+                        <div class="text-[11px] font-bold text-slate-500">שניות</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Shared Community Pot Progress & Daily Gift -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Shared Pot Card -->
+            <div class="lg:col-span-2 glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            קופה משותפת אונליין לכל החברות
+                        </span>
+                        <h2 class="text-lg sm:text-xl font-black text-slate-800 mt-1">היעד לחתונה: 1,000,000 מטבעות 🪙</h2>
+                    </div>
+                    <div class="text-left">
+                        <div id="sharedPotCount" class="text-2xl sm:text-3xl font-black text-amber-600">0</div>
+                        <div class="text-xs font-bold text-slate-500">מתוך 1,000,000 (<span id="potPercentText">0%</span>)</div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-6 bg-pink-100 rounded-full overflow-hidden p-1 border border-pink-200 shadow-inner relative">
+                    <div id="potProgressBar" class="h-full gold-gradient rounded-full transition-all duration-700 ease-out flex items-center justify-end px-2" style="width: 3%;">
+                        <span class="text-[10px] font-black text-white drop-shadow">💍</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-slate-600 font-semibold">
+                    <span>✨ כל מטבע שאת אוספת מתווסף מיד לקופה ולשמך בטבלת האלופות!</span>
+                    <button type="button" id="openCertPreviewBtn" class="text-pink-600 font-extrabold underline hover:text-pink-800 hidden cursor-pointer">
+                        🏆 צפי בתעודת הניצחון!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Daily Bride Gift Card -->
+            <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between items-center text-center bg-gradient-to-br from-amber-50/90 to-pink-50/90">
+                <div>
+                    <div class="text-3xl mb-1">🎁</div>
+                    <h3 class="font-black text-base sm:text-lg text-slate-800">בונוס כלה יומי</h3>
+                    <p id="dailyBonusDesc" class="text-xs text-slate-600 mt-0.5">היכנסי כל יום וקבלי מתנת מטבעות לקופה!</p>
+                </div>
+                <button type="button" id="claimDailyBtn" class="mt-3 w-full py-2.5 px-4 rounded-2xl gold-gradient text-white font-black text-sm shadow-md hover:scale-[1.02] active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+                    אספי 5,000 מטבעות חינם! 🪙
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Game Canvas Area -->
+        <section class="glass-card rounded-3xl p-3 sm:p-4 relative space-y-2.5">
+            <!-- Live Connected Players Strip Directly Above Canvas -->
+            <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 text-xs font-black text-emerald-800">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span>מחוברות עכשיו למשחק:</span>
+                </div>
+                <div id="liveOnlineStrip" class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span class="text-slate-500 font-semibold">עדיין אין שחקניות מחוברות</span>
+                </div>
+            </div>
+
+            <!-- Top HUD inside game container -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="bg-amber-100 border border-amber-300 px-3 py-1 rounded-xl flex items-center gap-1.5">
+                        <span class="text-base">🪙</span>
+                        <span class="text-xs font-bold text-amber-900">בסיבוב זה:</span>
+                        <span id="runCoinsDisplay" class="font-black text-base sm:text-lg text-amber-700">0</span>
+                    </div>
+                    <div id="levelHudBadge" class="bg-purple-100 border border-purple-300 px-3 py-1 rounded-xl flex items-center gap-1.5">
+                        <span class="text-base" id="hudLevelIcon">🏫</span>
+                        <span class="text-xs sm:text-sm font-black text-purple-900" id="hudLevelTitle">שלב 1/10 – בכיתה</span>
+                    </div>
+                    <div class="bg-pink-100 border border-pink-200 px-3 py-1 rounded-xl hidden md:flex items-center gap-1.5">
+                        <span class="text-sm">👑</span>
+                        <span class="text-xs font-bold text-pink-900">התרומה שלך:</span>
+                        <span id="myTotalContributionDisplay" class="font-black text-base text-pink-700">0</span>
+                    </div>
+                </div>
+                <div class="text-[11px] sm:text-xs font-bold text-slate-500">
+                    לחיצה / רווח לקפיצה כפולה ⬆️⬆️ | מרים ואפרת = +10 בונוס! 💖
+                </div>
+            </div>
+
+            <!-- Responsive Canvas Wrapper -->
+            <div id="canvasWrapper" class="relative w-full h-[350px] sm:h-[410px] rounded-2xl overflow-hidden border-2 border-pink-200 shadow-inner">
+                <canvas id="gameCanvas"></canvas>
+
+                <!-- Level Up Floating Announcement Banner -->
+                <div id="levelUpBanner" class="hidden absolute top-4 left-1/2 z-20 pointer-events-none">
+                    <div class="bg-slate-900/90 text-white px-5 py-2.5 rounded-2xl border-2 border-amber-400 shadow-2xl text-center">
+                        <div class="text-[11px] font-extrabold text-amber-300">עלית שלב! המהירות עולה 🚀</div>
+                        <div id="levelUpBannerText" class="text-base sm:text-lg font-black">שלב 2 – במגמת מחשבים 💻</div>
+                    </div>
+                </div>
+
+                <!-- Start Overlay -->
+                <div id="startOverlay" class="absolute inset-0 bg-slate-900/45 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center z-10">
+                    <div class="bg-white/95 rounded-3xl p-5 sm:p-6 max-w-md w-full shadow-2xl border-2 border-amber-300">
+                        <div class="text-5xl mb-2">👰🏻‍♀️💨</div>
+                        <h3 class="text-2xl font-black text-pink-600 mb-1">10 שלבים בדרך לחופה!</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mb-3 font-medium leading-relaxed">
+                            עברי מהכיתה, למגמת מחשבים, למדרגות הסמינר, לחדר עם התאומה מרים ועד החופה!
+                            <br><span class="text-emerald-700 font-extrabold">טיפ: התנגשות באפרת גואטה או במרים התאומה נותנת +10 בונוס! 💖</span>
+                        </p>
+                        <button type="button" id="startGameBtn" class="w-full py-3.5 rounded-2xl gold-gradient text-white font-black text-lg shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
+                            התחילי לשחק! 🎮
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Over Overlay -->
+                <div id="gameOverOverlay" class="absolute inset-0 bg-slate-900/55 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center hidden z-10">
+                    <div class="bg-white/95 rounded-3xl p-5 sm:p-6 max-w-sm w-full shadow-2xl border-2 border-pink-300">
+                        <div class="text-4xl mb-1">😅💍</div>
+                        <h3 class="text-xl sm:text-2xl font-black text-rose-600 mb-1">אופס! נתקלת ב...</h3>
+                        <div id="hitObstacleName" class="inline-block px-3.5 py-1 rounded-full bg-rose-100 text-rose-800 font-black text-sm mb-2">
+                            המנהלת ציפורה
+                        </div>
+                        <div id="reachedStageSummary" class="text-xs font-extrabold text-purple-700 mb-3">
+                            הגעת עד: שלב 1 – בכיתה
+                        </div>
+                        <div class="bg-amber-50 rounded-2xl p-3 border border-amber-200 mb-4">
+                            <div class="text-xs font-bold text-slate-500">צברת בסיבוב הזה לקופה של אלישבע:</div>
+                            <div id="roundEarnedDisplay" class="text-2xl font-black text-amber-600 mt-0.5">+0 🪙</div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <button type="button" id="playAgainBtn" class="w-full py-3 rounded-2xl gold-gradient text-white font-black text-base shadow-lg hover:scale-[1.02] active:scale-95 transition cursor-pointer">
+                                סיבוב נוסף! 🔄
+                            </button>
+                            <button type="button" id="roundShareBtn" class="w-full py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow transition cursor-pointer">
+                                שתפי את הניקוד עם החברות 📲
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 Levels Map Strip -->
+            <div class="bg-white/80 rounded-2xl p-2.5 border border-pink-100">
+                <div class="text-[11px] font-black text-slate-500 mb-1.5 px-1">🗺️ מפת 10 השלבים של אלישבע (מתקדמים אוטומטית ככל שצוברים מטבעות):</div>
+                <div id="levelsMapStrip" class="flex flex-wrap gap-1.5 text-[11px] font-bold"></div>
+            </div>
+        </section>
+
+        <!-- Live Online Leaderboard & Guide -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Live Leaderboard -->
+            <div class="glass-card rounded-3xl p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-lg sm:text-xl font-black text-pink-700 flex items-center gap-2">
+                        <span>🏆</span>
+                        <span>טבלת האלופות של אלישבע</span>
+                    </h3>
+                    <div class="flex items-center gap-1.5">
+                        <span id="onlineNowBadge" class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            מחוברות כרגע: 0
+                        </span>
+                        <span id="participantsCountBadge" class="text-xs font-extrabold bg-pink-100 text-pink-700 px-2.5 py-1 rounded-full">0 משתתפות</span>
+                    </div>
+                </div>
+                <div id="leaderboardList" class="space-y-2 max-h-96 overflow-y-auto pr-1">
+                    <div class="text-center text-sm text-slate-400 py-8 bg-white/60 rounded-2xl border border-pink-100">עדיין אין משתתפות בטבלה — היי הראשונה להזין שם ולהתחיל לאסוף מטבעות! 👑</div>
+                </div>
+            </div>
+
+            <!-- Legend / Guide -->
+            <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-black text-amber-700 mb-3 flex items-center gap-2">
+                        <span>✨</span>
+                        <span>מה אוספים, מי נותנת בונוס וממי נזהרים?</span>
+                    </h3>
+                    <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+                        <div class="bg-amber-50 p-2 rounded-2xl border border-amber-200">
+                            <div class="text-xl">🪙</div>
+                            <div class="text-xs font-black text-slate-700 mt-0.5">מטבע זהב</div>
+                            <div class="text-xs font-extrabold text-amber-600">+10</div>
+                        </div>
+                        <div class="bg-pink-50 p-2 rounded-2xl border border-pink-200">
+                            <div class="text-xl">💐</div>
+                            <div class="text-xs font-black text-slate-700 mt-0.5">זר כלה</div>
+                            <div class="text-xs font-extrabold text-pink-600">+300</div>
+                        </div>
+                        <div class="bg-sky-50 p-2 rounded-2xl border border-sky-200">
+                            <div class="text-xl">💍</div>
+                            <div class="text-xs font-black text-slate-700 mt-0.5">טבעת יהלום</div>
+                            <div class="text-xs font-extrabold text-sky-600">+500</div>
+                        </div>
+                    </div>
+
+                    <!-- Friendly Bonus Characters Box -->
+                    <div class="bg-emerald-50/90 rounded-2xl p-3 border border-emerald-200 mb-3">
+                        <div class="text-xs font-black text-emerald-800 mb-1.5">💖 מפגש חברותי (+10 נקודות בונוס בלי להיפסל!):</div>
+                        <div class="flex flex-wrap gap-1.5 text-xs font-extrabold text-emerald-800">
+                            <span class="bg-white px-3 py-1 rounded-full border border-emerald-300 shadow-2xs">👯‍♀️ מרים (התאומה) +10</span>
+                            <span class="bg-white px-3 py-1 rounded-full border border-emerald-300 shadow-2xs">💃🏻 אפרת גואטה +10</span>
+                        </div>
+                    </div>
+
+                    <!-- Regular Obstacles Box -->
+                    <div class="bg-rose-50/80 rounded-2xl p-3 border border-rose-200">
+                        <div class="text-xs font-black text-rose-800 mb-1.5">🚧 מכשולים שצריך לקפוץ מעליהם:</div>
+                        <div class="flex flex-wrap gap-1.5 text-xs font-bold text-rose-700">
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">המנהלת ציפורה</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">הסגנית מוריה</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">המורה יעל</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">המורה ילין</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">בניה מתגעגע ❤️</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">אמא של בניה</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">חברה מתרגשת</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Wishes Wall Section (קיר ברכות לאלישבע ובניה) -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-black text-pink-700 flex items-center gap-2">
+                        <span>💌</span>
+                        <span>קיר הברכות לאלישבע ובניה</span>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium">כל החברות כותבות אונליין באהבה לכלה ולחתן לקראת החופה</p>
+                </div>
+                <button type="button" id="wallAddWishBtn" class="px-4 py-2.5 rounded-2xl gold-gradient text-white font-black text-xs sm:text-sm shadow-md hover:scale-[1.02] active:scale-95 transition cursor-pointer">
+                    + הוסיפי ברכה משלך ✍️
+                </button>
+            </div>
+
+            <!-- Live Typing Indicator Banner -->
+            <div id="liveTypingBanner" class="hidden mb-3 px-4 py-2 rounded-2xl bg-pink-100/90 border border-pink-300 text-pink-800 text-xs sm:text-sm font-extrabold flex items-center gap-2 animate-pulse">
+                <span>✍️</span>
+                <span id="liveTypingText">מישהי כותבת ברכה עכשיו...</span>
+            </div>
+
+            <div id="wishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-96 overflow-y-auto pr-1">
+                <div class="col-span-full text-center text-sm text-slate-400 py-8 bg-white/60 rounded-2xl border border-pink-100">
+                    עדיין לא נכתבו ברכות — לחצי על 'כתבי ברכה לאלישבע' והיי הראשונה לברך! 💌
+                </div>
+            </div>
+        </section>
+
+        <!-- Copyright Footer -->
+        <footer class="text-center pt-2 pb-4">
+            <div class="inline-block glass-card px-6 py-3 rounded-full text-xs sm:text-sm font-extrabold text-pink-800 shadow-sm">
+                © כל הזכויות שמורות לכיתה י"ד סמינר אקשטיין
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Self-Contained Game, 10 Illustrated Scenes & Multi-Device Sync Engine -->
+    <script>
+        // Pre-configured Firebase URL (stays empty until configured & exported)
+        const EMBEDDED_FIREBASE_URL = "";
+
+        // ==========================================
+        // 1. CONFIGURATION & 10 STAGES DEFINITION
+        // ==========================================
+        const GOAL_COINS = 1000000;
+        const WEDDING_DATE = new Date("2027-03-15T19:00:00+02:00").getTime();
+        const ONLINE_THRESHOLD_MS = 45000;
+        const TYPING_THRESHOLD_MS = 12000;
+        const LOCAL_PLAYER_KEY = "elisheva_wedding_player_v4";
+        const LOCAL_DATA_KEY = "elisheva_wedding_data_v4";
+        const LOCAL_FB_URL_KEY = "elisheva_firebase_url_v4";
+
+        const LEVELS = [
+            { level: 1, name: "בכיתה", icon: "🏫", minCoins: 0, speedMult: 1.0, groundMain: "#92400e", groundTop: "#fbbf24" },
+            { level: 2, name: "במגמת מחשבים", icon: "💻", minCoins: 150, speedMult: 1.12, groundMain: "#1e293b", groundTop: "#38bdf8" },
+            { level: 3, name: "במדרגות של הסמינר", icon: "🪜", minCoins: 350, speedMult: 1.24, groundMain: "#64748b", groundTop: "#cbd5e1" },
+            { level: 4, name: "בחצר הסמינר בהפסקה", icon: "🌳", minCoins: 600, speedMult: 1.36, groundMain: "#15803d", groundTop: "#4ade80" },
+            { level: 5, name: "בבית של אלישבע", icon: "🏡", minCoins: 900, speedMult: 1.48, groundMain: "#b45309", groundTop: "#fcd34d" },
+            { level: 6, name: "בחדר עם מרים (התאומה!)", icon: "👯‍♀️", minCoins: 1250, speedMult: 1.60, groundMain: "#db2777", groundTop: "#f9a8d4" },
+            { level: 7, name: "קניות וסידורים לחתונה", icon: "🛍️", minCoins: 1650, speedMult: 1.72, groundMain: "#7e22ce", groundTop: "#d8b4fe" },
+            { level: 8, name: "מדידות והכנות אחרונות", icon: "👗", minCoins: 2100, speedMult: 1.84, groundMain: "#be185d", groundTop: "#fbcfe8" },
+            { level: 9, name: "בדרך לאולם", icon: "🚗", minCoins: 2600, speedMult: 1.96, groundMain: "#312e81", groundTop: "#f59e0b" },
+            { level: 10, name: "מתחת לחופה (רמת אלופות!)", icon: "💒", minCoins: 3200, speedMult: 2.10, groundMain: "#be123c", groundTop: "#fde047" }
+        ];
+
+        // Obstacles: Efrat Gueta and Miriam (the twin) give +10 bonus points instead of ending the run!
+        const OBSTACLE_TYPES = [
+            { label: "המנהלת ציפורה", icon: "👩‍💼", color: "#be123c", bg: "#ffe4e6", isBonus: false },
+            { label: "הסגנית מוריה", icon: "📋", color: "#9333ea", bg: "#f3e8ff", isBonus: false },
+            { label: "המורה יעל", icon: "📚", color: "#0369a1", bg: "#e0f2fe", isBonus: false },
+            { label: "המורה ילין", icon: "✏️", color: "#b45309", bg: "#fef3c7", isBonus: false },
+            { label: "בניה מתגעגע ❤️", icon: "🤵🏻", color: "#e11d48", bg: "#ffe4e6", isBonus: false },
+            { label: "אמא של בניה", icon: "💐", color: "#047857", bg: "#d1fae5", isBonus: false },
+            { label: "חברה מתרגשת", icon: "🥳", color: "#d97706", bg: "#fef3c7", isBonus: false },
+            { label: "אפרת גואטה (+10!)", icon: "💃🏻", color: "#059669", bg: "#d1fae5", isBonus: true, bonusValue: 10 },
+            { label: "מרים התאומה (+10!)", icon: "👯‍♀️", color: "#059669", bg: "#d1fae5", isBonus: true, bonusValue: 10 }
+        ];
+
+        const sessionUid = "sess_" + Math.random().toString(36).slice(2, 10);
+
+        let state = {
+            playerId: "",
+            playerName: "",
+            firebaseUrl: EMBEDDED_FIREBASE_URL || "",
+            sharedPot: 0,
+            myTotalCoins: 0,
+            participantsMap: {},
+            wishesMap: {},
+            typingMap: {},
+            selectedEmoji: "💍",
+            soundEnabled: true,
+            celebratedMillion: false,
+            knownWishIds: new Set(),
+            initialWishesLoaded: false
+        };
+
+        // ==========================================
+        // 2. HELPERS (ESCAPE, CONFETTI, WEB AUDIO, TOAST)
+        // ==========================================
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatNumber(num) {
+            return Math.floor(num || 0).toLocaleString("he-IL");
+        }
+
+        function triggerConfetti() {
+            if (typeof confetti === "function") {
+                confetti({
+                    particleCount: 85,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ["#ec4899", "#f59e0b", "#fbbf24", "#ffffff"]
+                });
+            }
+        }
+
+        let audioCtx = null;
+        function playTone(freq, type = "sine", duration = 0.12, vol = 0.14) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (!audioCtx) return;
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playJumpSound() { playTone(430, "sine", 0.14, 0.12); }
+        function playCoinSound(isSpecial = false) {
+            if (isSpecial) {
+                playTone(660, "triangle", 0.1, 0.15);
+                setTimeout(() => playTone(880, "triangle", 0.18, 0.15), 70);
+            } else {
+                playTone(780, "sine", 0.1, 0.12);
+            }
+        }
+        function playLevelUpSound() {
+            playTone(523, "triangle", 0.1, 0.14);
+            setTimeout(() => playTone(659, "triangle", 0.1, 0.14), 80);
+            setTimeout(() => playTone(784, "triangle", 0.18, 0.16), 160);
+        }
+        function playHitSound() { playTone(180, "sawtooth", 0.25, 0.16); }
+
+        const toastEl = document.getElementById("toast");
+        const toastMsg = document.getElementById("toastMsg");
+        const toastIcon = document.getElementById("toastIcon");
+        let toastTimeout = null;
+
+        function showToast(msg, icon = "✨") {
+            toastMsg.textContent = msg;
+            toastIcon.textContent = icon;
+            toastEl.classList.remove("hidden");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.add("hidden");
+            }, 3400);
+        }
+
+        // ==========================================
+        // 3. DATA & SYNC ENGINE (LOCAL + BROADCAST + OPTIONAL FIREBASE RTDB)
+        // ==========================================
+        let bc = null;
+        try {
+            if ("BroadcastChannel" in window) {
+                bc = new BroadcastChannel("elisheva_wedding_sync_channel");
+                bc.onmessage = () => {
+                    loadFromLocalStorage();
+                    recalculateAndRenderAll();
+                };
+            }
+        } catch (e) {}
+
+        function getPlayerIdFromName(name) {
+            const clean = (name || "").trim().toLowerCase().replace(/[^a-z0-9\u0590-\u05ff]/g, "_");
+            return clean || ("player_" + Date.now());
+        }
+
+        function normalizeFirebaseUrl(raw) {
+            let url = (raw || "").trim();
+            if (!url) return "";
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                url = "https://" + url;
+            }
+            return url.replace(/\/+$/, "");
+        }
+
+        function loadSavedSettings() {
+            try {
+                const pRaw = localStorage.getItem(LOCAL_PLAYER_KEY);
+                if (pRaw) {
+                    const parsed = JSON.parse(pRaw);
+                    state.playerName = parsed.playerName || "";
+                    state.playerId = parsed.playerId || (state.playerName ? getPlayerIdFromName(state.playerName) : "");
+                }
+                if (!state.firebaseUrl) {
+                    const savedUrl = localStorage.getItem(LOCAL_FB_URL_KEY);
+                    if (savedUrl) state.firebaseUrl = normalizeFirebaseUrl(savedUrl);
+                }
+            } catch (e) {}
+            updateCloudStatusUI();
+        }
+
+        function savePlayerProfile() {
+            try {
+                localStorage.setItem(LOCAL_PLAYER_KEY, JSON.stringify({
+                    playerName: state.playerName,
+                    playerId: state.playerId
+                }));
+            } catch (e) {}
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(LOCAL_DATA_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state.participantsMap = parsed.participantsMap || {};
+                    state.wishesMap = parsed.wishesMap || {};
+                    state.typingMap = parsed.typingMap || {};
+                }
+            } catch (e) {}
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify({
+                    participantsMap: state.participantsMap,
+                    wishesMap: state.wishesMap,
+                    typingMap: state.typingMap
+                }));
+                if (bc) bc.postMessage({ type: "sync" });
+            } catch (e) {}
+        }
+
+        function updateCloudStatusUI() {
+            const dot = document.getElementById("cloudStatusDot");
+            const txt = document.getElementById("cloudStatusText");
+            const input = document.getElementById("firebaseUrlInput");
+            if (input && state.firebaseUrl) input.value = state.firebaseUrl;
+
+            if (state.firebaseUrl) {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping";
+                txt.textContent = "מחוברות לענן אונליין בזמן אמת לכל המכשירים 🟢";
+                txt.className = "font-extrabold text-emerald-700";
+            } else {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse";
+                txt.textContent = "מצב משחק פעיל (לחצי על 'חיבור אונליין לכולן' לסנכרון בין טלפונים)";
+                txt.className = "font-extrabold text-slate-700";
+            }
+        }
+
+        async function fbRequest(path, method = "GET", body = null) {
+            if (!state.firebaseUrl) return null;
+            const endpoint = `${state.firebaseUrl}/${path}.json`;
+            const opts = { method };
+            if (body !== null) {
+                opts.headers = { "Content-Type": "application/json" };
+                opts.body = JSON.stringify(body);
+            }
+            const res = await fetch(endpoint, opts);
+            if (!res.ok) throw new Error("Firebase HTTP " + res.status);
+            return await res.json();
+        }
+
+        async function pollCloudData() {
+            if (!state.firebaseUrl) return;
+            try {
+                const data = await fbRequest("elisheva_game", "GET");
+                if (data && typeof data === "object") {
+                    state.participantsMap = data.participants || {};
+                    state.wishesMap = data.wishes || {};
+                    state.typingMap = data.typing || {};
+                } else {
+                    state.participantsMap = {};
+                    state.wishesMap = {};
+                    state.typingMap = {};
+                }
+                checkForNewFriendWishes();
+                recalculateAndRenderAll();
+            } catch (e) {
+                // Silent retry on next poll
+            }
+        }
+
+        function checkForNewFriendWishes() {
+            const entries = Object.entries(state.wishesMap || {});
+            let newestFriendWish = null;
+            entries.forEach(([id, w]) => {
+                if (w && w.author && w.text) {
+                    if (state.initialWishesLoaded && !state.knownWishIds.has(id) && w.author !== state.playerName) {
+                        newestFriendWish = w;
+                    }
+                    state.knownWishIds.add(id);
+                }
+            });
+            state.initialWishesLoaded = true;
+            if (newestFriendWish) {
+                showToast(`💌 ${newestFriendWish.author} פרסמה עכשיו ברכה חדשה לאלישבע!`, newestFriendWish.emoji || "💌");
+            }
+        }
+
+        async function registerOrUpdateParticipant(name, addedCoins = 0) {
+            const trimmed = (name || "").trim();
+            if (!trimmed) return;
+            const pid = getPlayerIdFromName(trimmed);
+            state.playerName = trimmed;
+            state.playerId = pid;
+            savePlayerProfile();
+            updatePlayerHeaderControls();
+
+            const now = Date.now();
+            const existing = state.participantsMap[pid] || { name: trimmed, coins: 0, joinedAt: now };
+            const updatedRecord = {
+                name: trimmed,
+                coins: (Number(existing.coins) || 0) + addedCoins,
+                lastSeen: now,
+                isOnline: true,
+                joinedAt: existing.joinedAt || now,
+                updatedAt: now
+            };
+            state.participantsMap[pid] = updatedRecord;
+            saveToLocalStorage();
+            recalculateAndRenderAll();
+
+            if (state.firebaseUrl) {
+                try {
+                    const remoteExisting = await fbRequest(`elisheva_game/participants/${pid}`, "GET");
+                    const baseCoins = remoteExisting && typeof remoteExisting.coins === "number" ? remoteExisting.coins : 0;
+                    const finalCoins = Math.max(baseCoins + addedCoins, updatedRecord.coins);
+                    await fbRequest(`elisheva_game/participants/${pid}`, "PATCH", {
+                        name: trimmed,
+                        coins: finalCoins,
+                        lastSeen: now,
+                        isOnline: true,
+                        updatedAt: now
+                    });
+                    await pollCloudData();
+                } catch (e) {}
+            }
+        }
+
+        async function sendHeartbeat(online = true) {
+            if (!state.playerName || !state.playerId) return;
+            const now = Date.now();
+            if (state.participantsMap[state.playerId]) {
+                state.participantsMap[state.playerId].lastSeen = now;
+                state.participantsMap[state.playerId].isOnline = online;
+                saveToLocalStorage();
+                renderLeaderboardAndOnlineStrip();
+            }
+            if (state.firebaseUrl) {
+                try {
+                    await fbRequest(`elisheva_game/participants/${state.playerId}`, "PATCH", {
+                        name: state.playerName,
+                        lastSeen: now,
+                        isOnline: online
+                    });
+                } catch (e) {}
+            }
+        }
+
+        async function removeMyNameFromBoard() {
+            const oldId = state.playerId;
+            const oldName = state.playerName;
+            if (!oldName) return;
+
+            delete state.participantsMap[oldId];
+            state.playerName = "";
+            state.playerId = "";
+            state.myTotalCoins = 0;
+            savePlayerProfile();
+            saveToLocalStorage();
+            updatePlayerHeaderControls();
+            recalculateAndRenderAll();
+
+            if (state.firebaseUrl && oldId) {
+                try {
+                    await fbRequest(`elisheva_game/participants/${oldId}`, "DELETE");
+                } catch (e) {}
+            }
+
+            document.getElementById("playerNameInput").value = "";
+            document.getElementById("nameModal").classList.remove("hidden");
+            showToast(`השם "${oldName}" נמחק מהלוח! הזיני שם חדש`, "🗑️");
+        }
+
+        async function setWishTypingStatus(isTyping, authorName = "") {
+            const now = Date.now();
+            if (isTyping) {
+                state.typingMap[sessionUid] = {
+                    name: (authorName || state.playerName || "חברה").trim(),
+                    isTyping: true,
+                    updatedAt: now
+                };
+            } else {
+                delete state.typingMap[sessionUid];
+            }
+            saveToLocalStorage();
+            renderLiveTypingBanner();
+
+            if (state.firebaseUrl) {
+                try {
+                    if (isTyping) {
+                        await fbRequest(`elisheva_game/typing/${sessionUid}`, "PUT", state.typingMap[sessionUid]);
+                    } else {
+                        await fbRequest(`elisheva_game/typing/${sessionUid}`, "DELETE");
+                    }
+                } catch (e) {}
+            }
+        }
+
+        async function publishWish(author, emoji, text) {
+            const wishId = "w_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+            const wishObj = {
+                author,
+                emoji,
+                text,
+                createdAt: Date.now()
+            };
+            await setWishTypingStatus(false);
+            state.wishesMap[wishId] = wishObj;
+            state.knownWishIds.add(wishId);
+            saveToLocalStorage();
+            renderWishes();
+
+            if (state.firebaseUrl) {
+                try {
+                    await fbRequest(`elisheva_game/wishes/${wishId}`, "PUT", wishObj);
+                    await pollCloudData();
+                } catch (e) {}
+            }
+        }
+
+        // Download pre-configured standalone HTML file for easy hosting
+        function downloadConfiguredHtml() {
+            const currentDoc = document.documentElement.outerHTML;
+            const configuredDoc = "<!DOCTYPE html>\n" + currentDoc.replace(
+                /const EMBEDDED_FIREBASE_URL = "[^"]*";/,
+                `const EMBEDDED_FIREBASE_URL = "${state.firebaseUrl}";`
+            );
+            const blob = new Blob([configuredDoc], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("הקובץ index.html ירד למחשב! העלי אותו ל-Tiiny Host / Netlify 📥", "🎉");
+        }
+
+        // ==========================================
+        // 4. UI RENDERING (POT, LEADERBOARD, WISHES, LEVELS)
+        // ==========================================
+        function isPlayerOnline(player) {
+            if (!player) return false;
+            if (state.playerId && player.id === state.playerId) return true;
+            if (player.isOnline === false) return false;
+            return (Date.now() - Number(player.lastSeen || player.updatedAt || 0)) < ONLINE_THRESHOLD_MS;
+        }
+
+        function recalculateAndRenderAll() {
+            const players = Object.entries(state.participantsMap || {}).map(([id, p]) => ({
+                id,
+                name: p.name || "",
+                coins: Number(p.coins || 0),
+                lastSeen: Number(p.lastSeen || p.updatedAt || 0),
+                isOnline: p.isOnline,
+                updatedAt: Number(p.updatedAt || 0)
+            })).filter(p => p.name);
+
+            state.sharedPot = players.reduce((sum, p) => sum + p.coins, 0);
+            const me = players.find(p => p.id === state.playerId || p.name === state.playerName);
+            state.myTotalCoins = me ? me.coins : 0;
+
+            updatePotUI();
+            renderLeaderboardAndOnlineStrip(players);
+            renderWishes();
+            renderLiveTypingBanner();
+        }
+
+        function updatePlayerHeaderControls() {
+            const displayEl = document.getElementById("currentPlayerDisplay");
+            const deleteBtn = document.getElementById("deleteMyNameHeaderBtn");
+            if (state.playerName) {
+                displayEl.textContent = state.playerName;
+                deleteBtn.classList.remove("hidden");
+            } else {
+                displayEl.textContent = "אורחת";
+                deleteBtn.classList.add("hidden");
+            }
+        }
+
+        function updatePotUI() {
+            const pot = state.sharedPot;
+            document.getElementById("sharedPotCount").textContent = formatNumber(pot);
+            document.getElementById("certTotalCoins").textContent = formatNumber(pot) + " 🪙";
+            const pct = Math.min(100, (pot / GOAL_COINS) * 100);
+            document.getElementById("potPercentText").textContent = pct.toFixed(1) + "%";
+            document.getElementById("potProgressBar").style.width = Math.max(3, pct) + "%";
+            document.getElementById("myTotalContributionDisplay").textContent = formatNumber(state.myTotalCoins);
+
+            if (pot >= GOAL_COINS) {
+                document.getElementById("openCertPreviewBtn").classList.remove("hidden");
+                if (!state.celebratedMillion) {
+                    state.celebratedMillion = true;
+                    triggerConfetti();
+                    document.getElementById("certificateModal").classList.remove("hidden");
+                }
+            }
+        }
+
+        function renderLeaderboardAndOnlineStrip(playersList = null) {
+            const players = playersList || Object.entries(state.participantsMap || {}).map(([id, p]) => ({
+                id,
+                name: p.name || "",
+                coins: Number(p.coins || 0),
+                lastSeen: Number(p.lastSeen || p.updatedAt || 0),
+                isOnline: p.isOnline,
+                updatedAt: Number(p.updatedAt || 0)
+            })).filter(p => p.name);
+
+            const listEl = document.getElementById("leaderboardList");
+            const countBadge = document.getElementById("participantsCountBadge");
+            const onlineBadge = document.getElementById("onlineNowBadge");
+            const stripEl = document.getElementById("liveOnlineStrip");
+
+            const onlinePlayers = players.filter(isPlayerOnline);
+            countBadge.textContent = `${players.length} משתתפות`;
+            onlineBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> מחוברות כרגע: ${onlinePlayers.length}`;
+
+            if (!onlinePlayers.length) {
+                stripEl.innerHTML = `<span class="text-slate-500 font-semibold">עדיין אין שחקניות מחוברות</span>`;
+            } else {
+                stripEl.innerHTML = onlinePlayers.map(p => `
+                    <span class="bg-white border border-emerald-300 text-emerald-900 px-2.5 py-0.5 rounded-full font-extrabold shadow-2xs flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        ${escapeHtml(p.name)} (${formatNumber(p.coins)} 🪙)
+                    </span>
+                `).join("");
+            }
+
+            if (!players.length) {
+                listEl.innerHTML = `<div class="text-center text-sm text-slate-400 py-8 bg-white/60 rounded-2xl border border-pink-100">עדיין אין משתתפות בטבלה — היי הראשונה להזין שם ולהתחיל לאסוף מטבעות! 👑</div>`;
+                return;
+            }
+
+            const sorted = [...players].sort((a, b) => {
+                const diff = b.coins - a.coins;
+                if (diff !== 0) return diff;
+                return a.updatedAt - b.updatedAt;
+            });
+
+            listEl.innerHTML = sorted.map((player, idx) => {
+                const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `${idx + 1}.`;
+                const isMe = (state.playerId && player.id === state.playerId) || (state.playerName && player.name === state.playerName);
+                const online = isPlayerOnline(player);
+
+                const statusTag = online
+                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>מחוברת עכשיו</span>`
+                    : `<span class="inline-flex items-center gap-1 text-[10px] font-bold bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>לא מחוברת</span>`;
+
+                const deleteRowBtn = isMe
+                    ? `<button type="button" data-action="delete-me" class="text-[11px] bg-rose-100 hover:bg-rose-200 text-rose-700 px-2 py-0.5 rounded-full font-bold transition cursor-pointer" title="מחקי את השם שלי מהלוח">🗑️ מחקי</button>`
+                    : "";
+
+                return `
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition ${isMe ? "bg-amber-100/95 border-2 border-amber-400 shadow-xs" : "bg-white/95 border border-pink-100"}">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="font-black text-base w-7 text-center shrink-0">${medal}</span>
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="font-extrabold text-slate-800 text-sm sm:text-base truncate">${escapeHtml(player.name)}</span>
+                                    ${isMe ? `<span class="text-[10px] bg-amber-500 text-white px-2 py-0.5 rounded-full font-bold">את</span>` : ""}
+                                    ${statusTag}
+                                    ${deleteRowBtn}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="font-black text-amber-600 text-sm sm:text-base shrink-0 mr-2">${formatNumber(player.coins)} 🪙</div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderLiveTypingBanner() {
+            const banner = document.getElementById("liveTypingBanner");
+            const textEl = document.getElementById("liveTypingText");
+            const now = Date.now();
+            const activeTypers = Object.entries(state.typingMap || {})
+                .filter(([uid, val]) => uid !== sessionUid && val && val.isTyping && (now - Number(val.updatedAt || 0)) < TYPING_THRESHOLD_MS)
+                .map(([, val]) => val.name);
+
+            if (!activeTypers.length) {
+                banner.classList.add("hidden");
+                return;
+            }
+            banner.classList.remove("hidden");
+            textEl.textContent = activeTypers.length === 1
+                ? `${activeTypers[0]} כותבת ברכה עכשיו...`
+                : `${activeTypers.join(" ו-")} כותבות ברכה עכשיו...`;
+        }
+
+        function renderWishes() {
+            const gridEl = document.getElementById("wishesGrid");
+            const wishesArr = Object.values(state.wishesMap || {}).filter(w => w && w.author && w.text);
+            if (!wishesArr.length) {
+                gridEl.innerHTML = `
+                    <div class="col-span-full text-center text-sm text-slate-400 py-8 bg-white/60 rounded-2xl border border-pink-100">
+                        עדיין לא נכתבו ברכות — לחצי על 'כתבי ברכה לאלישבע' והיי הראשונה לברך! 💌
+                    </div>`;
+                return;
+            }
+            const sorted = [...wishesArr].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            gridEl.innerHTML = sorted.map((w) => `
+                <div class="bg-gradient-to-br from-white to-pink-50/70 rounded-2xl p-4 border border-pink-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-black text-pink-700 text-sm">${escapeHtml(w.author)}</span>
+                            <span class="text-xl">${escapeHtml(w.emoji || "💍")}</span>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed whitespace-pre-line">${escapeHtml(w.text)}</p>
+                    </div>
+                    <div class="text-[11px] text-slate-400 font-semibold mt-3 pt-2 border-t border-pink-100">
+                        נשלח באהבה לאלישבע ובניה 💕
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderLevelsMapStrip(activeLevel = 1) {
+            const strip = document.getElementById("levelsMapStrip");
+            strip.innerHTML = LEVELS.map(lvl => {
+                const isCurrent = lvl.level === activeLevel;
+                const isPassed = lvl.level < activeLevel;
+                let cls = "bg-slate-100 text-slate-500 border-slate-200";
+                if (isCurrent) cls = "bg-purple-600 text-white border-purple-700 shadow-sm scale-105";
+                else if (isPassed) cls = "bg-emerald-100 text-emerald-800 border-emerald-300";
+                return `<span class="px-2.5 py-1 rounded-full border transition ${cls}">${lvl.icon} ${lvl.level}. ${lvl.name}</span>`;
+            }).join("");
+        }
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = Math.max(0, WEDDING_DATE - now);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+            document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("cdMinutes").textContent = String(minutes).padStart(2, "0");
+            document.getElementById("cdSeconds").textContent = String(seconds).padStart(2, "0");
+        }
+
+        // ==========================================
+        // 5. MODALS & USER ACTIONS
+        // ==========================================
+        function setupPlayerIdentity() {
+            updatePlayerHeaderControls();
+            if (!state.playerName) {
+                document.getElementById("nameModal").classList.remove("hidden");
+            }
+            checkDailyBonusStatus();
+        }
+
+        document.getElementById("saveNameBtn").addEventListener("click", async () => {
+            const val = document.getElementById("playerNameInput").value.trim();
+            if (!val) {
+                showToast("כתבי בבקשה את השם שלך 💕", "⚠️");
+                return;
+            }
+            document.getElementById("nameModal").classList.add("hidden");
+            await registerOrUpdateParticipant(val, 0);
+            showToast(`איזה כיף שהצטרפת, ${val}!`, "🎉");
+        });
+
+        document.getElementById("playerNameInput").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                document.getElementById("saveNameBtn").click();
+            }
+        });
+
+        document.getElementById("changeNameBtn").addEventListener("click", () => {
+            document.getElementById("playerNameInput").value = state.playerName;
+            document.getElementById("nameModal").classList.remove("hidden");
+        });
+
+        document.getElementById("deleteMyNameHeaderBtn").addEventListener("click", () => {
+            document.getElementById("deleteConfirmModal").classList.remove("hidden");
+        });
+
+        document.getElementById("leaderboardList").addEventListener("click", (e) => {
+            if (e.target.closest("[data-action='delete-me']")) {
+                document.getElementById("deleteConfirmModal").classList.remove("hidden");
+            }
+        });
+
+        document.getElementById("cancelDeleteNameBtn").addEventListener("click", () => {
+            document.getElementById("deleteConfirmModal").classList.add("hidden");
+        });
+
+        document.getElementById("confirmDeleteNameBtn").addEventListener("click", async () => {
+            document.getElementById("deleteConfirmModal").classList.add("hidden");
+            await removeMyNameFromBoard();
+        });
+
+        // Cloud Sync Modal
+        document.getElementById("openCloudModalBtn").addEventListener("click", () => {
+            document.getElementById("firebaseUrlInput").value = state.firebaseUrl || "";
+            document.getElementById("cloudModal").classList.remove("hidden");
+        });
+        document.getElementById("closeCloudModalBtn").addEventListener("click", () => {
+            document.getElementById("cloudModal").classList.add("hidden");
+        });
+        document.getElementById("saveFirebaseUrlBtn").addEventListener("click", async () => {
+            const cleanUrl = normalizeFirebaseUrl(document.getElementById("firebaseUrlInput").value);
+            if (!cleanUrl) {
+                showToast("הדביקי כתובת Firebase תקינה 🌐", "⚠️");
+                return;
+            }
+            state.firebaseUrl = cleanUrl;
+            try { localStorage.setItem(LOCAL_FB_URL_KEY, cleanUrl); } catch (e) {}
+            updateCloudStatusUI();
+            if (state.playerName) {
+                await registerOrUpdateParticipant(state.playerName, 0);
+            }
+            await pollCloudData();
+            showToast("החיבור לענן האונליין נשמר! כעת הורידי את הקובץ המוכן לחברות", "✅");
+        });
+        document.getElementById("downloadConfiguredBtn").addEventListener("click", downloadConfiguredHtml);
+        document.getElementById("quickDownloadBtn").addEventListener("click", downloadConfiguredHtml);
+
+        // Daily Gift
+        function getTodayKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+        }
+
+        function checkDailyBonusStatus() {
+            const today = getTodayKey();
+            const lastClaim = localStorage.getItem("elisheva_last_daily");
+            const streak = Number(localStorage.getItem("elisheva_streak") || 0);
+            const btn = document.getElementById("claimDailyBtn");
+            const desc = document.getElementById("dailyBonusDesc");
+
+            if (lastClaim === today) {
+                btn.disabled = true;
+                btn.textContent = "המתנה היומית נאספה היום ✔️";
+                desc.textContent = `רצף כניסות: ${streak} ימים! חזרי מחר לעוד מתנה.`;
+            } else {
+                const nextBonus = 5000 + Math.min(streak, 5) * 1000;
+                btn.disabled = false;
+                btn.textContent = `אספי ${formatNumber(nextBonus)} מטבעות חינם! 🪙`;
+                desc.textContent = streak > 0
+                    ? `רצף של ${streak} ימים! הבונוס שלך גדל!`
+                    : "מתנת פתיחה יומית לקופה של אלישבע!";
+            }
+        }
+
+        document.getElementById("claimDailyBtn").addEventListener("click", async () => {
+            if (!state.playerName) {
+                document.getElementById("nameModal").classList.remove("hidden");
+                return;
+            }
+            const today = getTodayKey();
+            if (localStorage.getItem("elisheva_last_daily") === today) return;
+
+            const streak = Number(localStorage.getItem("elisheva_streak") || 0) + 1;
+            const bonus = 5000 + Math.min(streak - 1, 5) * 1000;
+
+            localStorage.setItem("elisheva_last_daily", today);
+            localStorage.setItem("elisheva_streak", String(streak));
+
+            playCoinSound(true);
+            triggerConfetti();
+            await registerOrUpdateParticipant(state.playerName, bonus);
+            checkDailyBonusStatus();
+            showToast(`קיבלת ${formatNumber(bonus)} מטבעות מתנה לקופה!`, "🎁");
+        });
+
+        // Wishes Modal
+        let typingThrottleTimer = null;
+        function notifyTypingActivity() {
+            const authorVal = document.getElementById("wishAuthorInput").value.trim() || state.playerName || "חברה";
+            setWishTypingStatus(true, authorVal);
+            clearTimeout(typingThrottleTimer);
+            typingThrottleTimer = setTimeout(() => setWishTypingStatus(false), 6000);
+        }
+
+        function openWishModal() {
+            document.getElementById("wishAuthorInput").value = state.playerName || "";
+            document.getElementById("wishTextInput").value = "";
+            document.getElementById("wishModal").classList.remove("hidden");
+            notifyTypingActivity();
+        }
+
+        document.getElementById("openWishModalBtn").addEventListener("click", openWishModal);
+        document.getElementById("wallAddWishBtn").addEventListener("click", openWishModal);
+        document.getElementById("closeWishModalBtn").addEventListener("click", () => {
+            document.getElementById("wishModal").classList.add("hidden");
+            clearTimeout(typingThrottleTimer);
+            setWishTypingStatus(false);
+        });
+        document.getElementById("wishAuthorInput").addEventListener("input", notifyTypingActivity);
+        document.getElementById("wishTextInput").addEventListener("input", notifyTypingActivity);
+
+        document.querySelectorAll(".emoji-opt").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".emoji-opt").forEach(b => b.classList.remove("bg-white", "shadow-sm", "ring-2", "ring-pink-500"));
+                btn.classList.add("bg-white", "shadow-sm", "ring-2", "ring-pink-500");
+                state.selectedEmoji = btn.dataset.emoji;
+                notifyTypingActivity();
+            });
+        });
+
+        document.getElementById("submitWishBtn").addEventListener("click", async () => {
+            const author = document.getElementById("wishAuthorInput").value.trim();
+            const text = document.getElementById("wishTextInput").value.trim();
+            if (!author) { showToast("כתבי את השם שלך לחתימה 💕", "⚠️"); return; }
+            if (!text) { showToast("כתבי ברכה קצרה לאלישבע ובניה ✍️", "⚠️"); return; }
+            clearTimeout(typingThrottleTimer);
+            document.getElementById("wishModal").classList.add("hidden");
+            await publishWish(author, state.selectedEmoji, text);
+            playCoinSound(true);
+            triggerConfetti();
+            showToast("הברכה שלך פורסמה אונליין על הקיר של כולן! 💌", "🎉");
+        });
+
+        // Share & Certificate
+        function copyInviteText(extraText = "") {
+            const inviteCode = "אלישבע2027";
+            const shareText =
+                `💍 *משימת המיליון של אלישבע ובניה!* 💍\n` +
+                `אלישבע ובניה מתחתנים ב-15.03.2027 וכל החברות מתגייסות יחד לאסוף מיליון מטבעות!\n` +
+                `${extraText}` +
+                `קוד ההזמנה למשחק: *${inviteCode}*\n` +
+                `היכנסי עכשיו, עברי את כל 10 השלבים ותוסיפי מטבעות לקופה! 👰🏻‍♀️🪙✨\n` +
+                `${window.location.href}`;
+
+            const tempArea = document.createElement("textarea");
+            tempArea.value = shareText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand("copy");
+                showToast("הודעת ההזמנה וקוד המשחק הועתקו! הדביקי לחברות 📲", "✅");
+            } catch (e) {
+                showToast("קוד ההזמנה: אלישבע2027", "📲");
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        document.getElementById("shareInviteBtn").addEventListener("click", () => copyInviteText());
+        document.getElementById("certShareBtn").addEventListener("click", () => copyInviteText(`🏆 *הגענו ליעד המיליון של אלישבע ובניה!* 🏆\n`));
+        document.getElementById("openCertPreviewBtn").addEventListener("click", () => {
+            document.getElementById("certificateModal").classList.remove("hidden");
+            triggerConfetti();
+        });
+        document.getElementById("closeCertBtn").addEventListener("click", () => {
+            document.getElementById("certificateModal").classList.add("hidden");
+        });
+        document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+            state.soundEnabled = !state.soundEnabled;
+            e.currentTarget.textContent = state.soundEnabled ? "🔊 צליל פעיל" : "🔇 מושתק";
+        });
+
+        // ==========================================
+        // 6. HTML5 CANVAS RUNNER ENGINE WITH 10 ILLUSTRATED BACKGROUNDS
+        // ==========================================
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        const wrapper = document.getElementById("canvasWrapper");
+
+        let cw = 800;
+        let ch = 380;
+        let groundY = 325;
+
+        const game = {
+            running: false,
+            baseSpeed: 5.0,
+            speed: 5.0,
+            runCoins: 0,
+            currentLevel: 1,
+            frame: 0,
+            obstacles: [],
+            collectibles: [],
+            particles: [],
+            floatingTexts: [],
+            nextObstacleTimer: 85,
+            nextCoinTimer: 32
+        };
+
+        const bride = {
+            x: 0,
+            y: 0,
+            width: 46,
+            height: 68,
+            vy: 0,
+            gravity: 0.72,
+            jumpForce: -13.6,
+            jumpsLeft: 2
+        };
+
+        function resizeCanvas() {
+            const rect = wrapper.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            cw = rect.width;
+            ch = rect.height;
+            groundY = ch - 52;
+            bride.x = cw - 95;
+            if (!game.running) {
+                bride.y = groundY - bride.height;
+            }
+        }
+        window.addEventListener("resize", resizeCanvas);
+
+        function resetBridePosition() {
+            bride.x = cw - 95;
+            bride.y = groundY - bride.height;
+            bride.vy = 0;
+            bride.jumpsLeft = 2;
+        }
+
+        function getLevelConfig(lvlNum) {
+            return LEVELS[Math.min(LEVELS.length - 1, Math.max(0, lvlNum - 1))];
+        }
+
+        function updateLevelProgression() {
+            let detectedLevel = 1;
+            for (let i = LEVELS.length - 1; i >= 0; i--) {
+                if (game.runCoins >= LEVELS[i].minCoins) {
+                    detectedLevel = LEVELS[i].level;
+                    break;
+                }
+            }
+
+            if (detectedLevel > game.currentLevel) {
+                game.currentLevel = detectedLevel;
+                const cfg = getLevelConfig(detectedLevel);
+                game.speed = game.baseSpeed * cfg.speedMult;
+                playLevelUpSound();
+                spawnSparkles(bride.x + 20, bride.y + 20, "#fbbf24", 18);
+
+                document.getElementById("hudLevelIcon").textContent = cfg.icon;
+                document.getElementById("hudLevelTitle").textContent = `שלב ${cfg.level}/10 – ${cfg.name}`;
+                renderLevelsMapStrip(cfg.level);
+
+                const banner = document.getElementById("levelUpBanner");
+                document.getElementById("levelUpBannerText").textContent = `שלב ${cfg.level} – ${cfg.name} ${cfg.icon}`;
+                banner.classList.remove("hidden");
+                banner.classList.remove("level-banner-anim");
+                void banner.offsetWidth;
+                banner.classList.add("level-banner-anim");
+            }
+        }
+
+        function spawnSparkles(x, y, color, count = 8) {
+            for (let i = 0; i < count; i++) {
+                game.particles.push({
+                    x,
+                    y,
+                    vx: (Math.random() - 0.5) * 6.5,
+                    vy: (Math.random() - 0.8) * 6.5,
+                    life: 25 + Math.random() * 15,
+                    color,
+                    size: 3 + Math.random() * 3.5
+                });
+            }
+        }
+
+        function addFloatingText(x, y, text, color = "#059669") {
+            game.floatingTexts.push({
+                x,
+                y,
+                text,
+                color,
+                life: 55
+            });
+        }
+
+        function jumpBride() {
+            if (!game.running) return;
+            if (bride.jumpsLeft > 0) {
+                bride.vy = bride.jumpForce;
+                bride.jumpsLeft--;
+                playJumpSound();
+                spawnSparkles(bride.x + bride.width / 2, bride.y + bride.height, "#f472b6", 7);
+            }
+        }
+
+        function startGame() {
+            if (!state.playerName) {
+                document.getElementById("nameModal").classList.remove("hidden");
+                return;
+            }
+            resizeCanvas();
+            resetBridePosition();
+            game.running = true;
+            game.baseSpeed = cw < 500 ? 4.5 : 5.4;
+            game.speed = game.baseSpeed;
+            game.runCoins = 0;
+            game.currentLevel = 1;
+            game.frame = 0;
+            game.obstacles = [];
+            game.collectibles = [];
+            game.particles = [];
+            game.floatingTexts = [];
+            game.nextObstacleTimer = 75;
+            game.nextCoinTimer = 25;
+
+            const lvl1 = getLevelConfig(1);
+            document.getElementById("hudLevelIcon").textContent = lvl1.icon;
+            document.getElementById("hudLevelTitle").textContent = `שלב 1/10 – ${lvl1.name}`;
+            renderLevelsMapStrip(1);
+
+            document.getElementById("runCoinsDisplay").textContent = "0";
+            document.getElementById("startOverlay").classList.add("hidden");
+            document.getElementById("gameOverOverlay").classList.add("hidden");
+        }
+
+        async function endGame(hitObstacleLabel) {
+            game.running = false;
+            playHitSound();
+            const earned = game.runCoins;
+            const cfg = getLevelConfig(game.currentLevel);
+            document.getElementById("hitObstacleName").textContent = hitObstacleLabel;
+            document.getElementById("reachedStageSummary").textContent = `הגעת עד: שלב ${cfg.level} – ${cfg.name} ${cfg.icon}`;
+            document.getElementById("roundEarnedDisplay").textContent = `+${formatNumber(earned)} 🪙`;
+            document.getElementById("gameOverOverlay").classList.remove("hidden");
+
+            if (earned > 0) {
+                await registerOrUpdateParticipant(state.playerName, earned);
+            }
+        }
+
+        function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            if (fill) ctx.fill();
+            if (stroke) ctx.stroke();
+        }
+
+        // ==========================================
+        // 7. BESPOKE ILLUSTRATED BACKGROUNDS FOR ALL 10 STAGES
+        // ==========================================
+        function drawStageBackground(lvl) {
+            const scrollSlow = (game.frame * game.speed * 0.25);
+            const scrollMed = (game.frame * game.speed * 0.55);
+
+            if (lvl === 1) {
+                // STAGE 1: בכיתה (Classroom with green chalkboard, windows, wooden desks)
+                ctx.fillStyle = "#fef9c3";
+                ctx.fillRect(0, 0, cw, groundY);
+
+                // Classroom windows
+                for (let wx = -150 + (scrollSlow % 260); wx < cw + 150; wx += 260) {
+                    ctx.fillStyle = "#bae6fd";
+                    roundRect(ctx, wx, 28, 70, 85, 8, true, false);
+                    ctx.strokeStyle = "#b45309";
+                    ctx.lineWidth = 4;
+                    roundRect(ctx, wx, 28, 70, 85, 8, false, true);
+                    ctx.beginPath();
+                    ctx.moveTo(wx + 35, 28); ctx.lineTo(wx + 35, 113);
+                    ctx.moveTo(wx, 70); ctx.lineTo(wx + 70, 70);
+                    ctx.stroke();
+                }
+
+                // Green Chalkboard
+                const boardX = cw * 0.28;
+                const boardW = Math.min(260, cw * 0.44);
+                ctx.fillStyle = "#14532d";
+                roundRect(ctx, boardX, 32, boardW, 95, 8, true, false);
+                ctx.strokeStyle = "#92400e";
+                ctx.lineWidth = 6;
+                roundRect(ctx, boardX, 32, boardW, 95, 8, false, true);
+
+                ctx.fillStyle = "rgba(255,255,255,0.9)";
+                ctx.font = "bold 15px Heebo, sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("אלישבע + בניה = 💍", boardX + boardW / 2, 68);
+                ctx.font = "12px Heebo, sans-serif";
+                ctx.fillText("15.03.2027 ✨", boardX + boardW / 2, 94);
+
+                // Wooden desks silhouette in background
+                for (let dx = -120 + (scrollMed % 180); dx < cw + 120; dx += 180) {
+                    ctx.fillStyle = "#d97706";
+                    ctx.fillRect(dx, groundY - 36, 75, 8);
+                    ctx.fillStyle = "#78350f";
+                    ctx.fillRect(dx + 8, groundY - 28, 6, 28);
+                    ctx.fillRect(dx + 60, groundY - 28, 6, 28);
+                    // Notebook
+                    ctx.fillStyle = "#ec4899";
+                    ctx.fillRect(dx + 22, groundY - 41, 24, 5);
+                }
+            } else if (lvl === 2) {
+                // STAGE 2: במגמת מחשבים (Computer Lab with monitors & code)
+                ctx.fillStyle = "#0f172a";
+                ctx.fillRect(0, 0, cw, groundY);
+
+                // Glowing binary / code grid lines
+                ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+                ctx.font = "bold 13px monospace";
+                ctx.textAlign = "left";
+                for (let cx = -160 + (scrollSlow % 200); cx < cw + 160; cx += 200) {
+                    ctx.fillText("010110 BRIDE() 1010", cx, 42);
+                    ctx.fillText("if(wedding) coins+=1M;", cx + 20, 72);
+                    ctx.fillText("<html>💍</html>", cx + 10, 102);
+                }
+
+                // Computer Desks & Monitors
+                for (let mx = -140 + (scrollMed % 210); mx < cw + 140; mx += 210) {
+                    // Desk
+                    ctx.fillStyle = "#334155";
+                    ctx.fillRect(mx, groundY - 38, 110, 8);
+                    ctx.fillRect(mx + 12, groundY - 30, 8, 30);
+                    ctx.fillRect(mx + 90, groundY - 30, 8, 30);
+                    // Monitor stand & screen
+                    ctx.fillStyle = "#64748b";
+                    ctx.fillRect(mx + 48, groundY - 48, 14, 10);
+                    ctx.fillStyle = "#0284c7";
+                    roundRect(ctx, mx + 25, groundY - 86, 60, 40, 5, true, false);
+                    ctx.strokeStyle = "#94a3b8";
+                    ctx.lineWidth = 3;
+                    roundRect(ctx, mx + 25, groundY - 86, 60, 40, 5, false, true);
+                    // Code bars on screen
+                    ctx.fillStyle = "#4ade80";
+                    ctx.fillRect(mx + 32, groundY - 76, 30, 3);
+                    ctx.fillStyle = "#f472b6";
+                    ctx.fillRect(mx + 32, groundY - 68, 42, 3);
+                    ctx.fillStyle = "#fbbf24";
+                    ctx.fillRect(mx + 32, groundY - 60, 22, 3);
+                }
+            } else if (lvl === 3) {
+                // STAGE 3: במדרגות של הסמינר (Crowded Seminary Stairwell)
+                ctx.fillStyle = "#f1f5f9";
+                ctx.fillRect(0, 0, cw, groundY);
+
+                // Diagonal Staircase Structure & Railings
+                const stepPatternW = 240;
+                for (let sx = -stepPatternW + (scrollMed % stepPatternW); sx < cw + stepPatternW; sx += stepPatternW) {
+                    // Wall poster
+                    ctx.fillStyle = "#fbcfe8";
+                    roundRect(ctx, sx + 40, 35, 65, 50, 6, true, false);
+                    ctx.fillStyle = "#be185d";
+                    ctx.font = "bold 11px Heebo, sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("סמינר אקשטיין", sx + 72, 57);
+                    ctx.fillText("מזל טוב! 🎓", sx + 72, 74);
+
+                    // Crowded ascending steps
+                    for (let st = 0; st < 6; st++) {
+                        const stepX = sx + st * 32;
+                        const stepY = groundY - 18 - st * 18;
+                        ctx.fillStyle = st % 2 === 0 ? "#cbd5e1" : "#94a3b8";
+                        ctx.fillRect(stepX, stepY, 36, groundY - stepY);
+                    }
+                    // Handrail
+                    ctx.strokeStyle = "#475569";
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.moveTo(sx, groundY - 55);
+                    ctx.lineTo(sx + 180, groundY - 155);
+                    ctx.stroke();
+
+                    // Crowded students silhouettes on stairs
+                    ctx.font = "22px sans-serif";
+                    ctx.fillText("👧🏻", sx + 48, groundY - 40);
+                    ctx.fillText("👩🏽", sx + 112, groundY - 76);
+                    ctx.fillText("👧🏼", sx + 165, groundY - 110);
+                }
+            } else if (lvl === 4) {
+                // STAGE 4: בחצר הסמינר בהפסקה (Synthetic Turf Courtyard with Trees)
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+                skyGrad.addColorStop(0, "#7dd3fc");
+                skyGrad.addColorStop(1, "#e0f2fe");
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, cw, groundY);
+
+                // Bright Sun
+                ctx.fillStyle = "#fde047";
+                ctx.beginPath();
+                ctx.arc(cw - 65, 48, 26, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Clouds
+                ctx.fillStyle = "rgba(255,255,255,0.85)";
+                for (let cx = -100 + (scrollSlow % 250); cx < cw + 100; cx += 250) {
+                    ctx.beginPath();
+                    ctx.arc(cx, 55, 18, 0, Math.PI * 2);
+                    ctx.arc(cx + 18, 49, 22, 0, Math.PI * 2);
+                    ctx.arc(cx + 36, 55, 17, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Trees & Courtyard Benches
+                for (let tx = -150 + (scrollMed % 240); tx < cw + 150; tx += 240) {
+                    // Tree trunk
+                    ctx.fillStyle = "#78350f";
+                    ctx.fillRect(tx + 28, groundY - 95, 14, 95);
+                    // Lush tree canopy
+                    ctx.fillStyle = "#16a34a";
+                    ctx.beginPath();
+                    ctx.arc(tx + 35, groundY - 105, 36, 0, Math.PI * 2);
+                    ctx.arc(tx + 14, groundY - 90, 26, 0, Math.PI * 2);
+                    ctx.arc(tx + 56, groundY - 90, 26, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Courtyard bench
+                    ctx.fillStyle = "#d97706";
+                    ctx.fillRect(tx + 95, groundY - 26, 65, 7);
+                    ctx.fillRect(tx + 95, groundY - 40, 65, 6);
+                    ctx.fillStyle = "#334155";
+                    ctx.fillRect(tx + 102, groundY - 26, 5, 26);
+                    ctx.fillRect(tx + 148, groundY - 26, 5, 26);
+                }
+
+                // Synthetic Turf (דשא סינתטי) Texture on ground
+                ctx.fillStyle = "#16a34a";
+                ctx.fillRect(0, groundY - 6, cw, 12);
+                ctx.strokeStyle = "#86efac";
+                ctx.lineWidth = 2;
+                for (let gx = -30 + (scrollMed % 30); gx < cw + 30; gx += 15) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx, groundY);
+                    ctx.lineTo(gx + 5, groundY - 8);
+                    ctx.stroke();
+                }
+            } else if (lvl === 5) {
+                // STAGE 5: בבית של אלישבע (Cozy Home Interior)
+                ctx.fillStyle = "#fffbeb";
+                ctx.fillRect(0, 0, cw, groundY);
+
+                // Wallpaper vertical stripes
+                ctx.fillStyle = "rgba(251, 191, 36, 0.12)";
+                for (let wx = 0; wx < cw; wx += 40) {
+                    ctx.fillRect(wx, 0, 16, groundY);
+                }
+
+                for (let hx = -180 + (scrollMed % 280); hx < cw + 180; hx += 280) {
+                    // Cozy Sofa
+                    ctx.fillStyle = "#f472b6";
+                    roundRect(ctx, hx + 20, groundY - 46, 105, 36, 10, true, false);
+                    ctx.fillStyle = "#db2777";
+                    roundRect(ctx, hx + 15, groundY - 32, 115, 24, 8, true, false);
+                    // Framed Home Picture
+                    ctx.fillStyle = "#ffffff";
+                    ctx.strokeStyle = "#d97706";
+                    ctx.lineWidth = 4;
+                    ctx.strokeRect(hx + 48, 42, 52, 42);
+                    ctx.font = "20px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("🏡", hx + 74, 70);
+                    // Standing Lamp
+                    ctx.fillStyle = "#78350f";
+                    ctx.fillRect(hx + 155, groundY - 95, 5, 95);
+                    ctx.fillStyle = "#fde047";
+                    ctx.beginPath();
+                    ctx.moveTo(hx + 140, groundY - 95);
+                    ctx.lineTo(hx + 175, groundY - 95);
+                    ctx.lineTo(hx + 166, groundY - 120);
+                    ctx.lineTo(hx + 149, groundY - 120);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            } else if (lvl === 6) {
+                // STAGE 6: בחדר עם מרים (התאומה!) - Twin bedroom with Miriam sitting on the bed watching her!
+                const roomGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+                roomGrad.addColorStop(0, "#fdf2f8");
+                roomGrad.addColorStop(1, "#fce7f3");
+                ctx.fillStyle = roomGrad;
+                ctx.fillRect(0, 0, cw, groundY);
+
+                // Heart garland at top
+                ctx.font = "16px sans-serif";
+                ctx.textAlign = "center";
+                for (let gx = -60 + (scrollSlow % 90); gx < cw + 60; gx += 90) {
+                    ctx.fillText("💕", gx, 28);
+                }
+
+                // Twin Bedroom Furniture + Miriam the Twin sitting on the bed watching Elisheva!
+                for (let bx = -220 + (scrollMed % 340); bx < cw + 220; bx += 340) {
+                    // Wardrobe
+                    ctx.fillStyle = "#f9a8d4";
+                    roundRect(ctx, bx + 20, groundY - 125, 65, 125, 6, true, false);
+                    ctx.strokeStyle = "#db2777";
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(bx + 52, groundY - 125);
+                    ctx.lineTo(bx + 52, groundY);
+                    ctx.stroke();
+
+                    // Twin Bed
+                    ctx.fillStyle = "#be185d";
+                    roundRect(ctx, bx + 115, groundY - 58, 12, 58, 4, true, false); // headboard
+                    roundRect(ctx, bx + 235, groundY - 40, 10, 40, 4, true, false); // footboard
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(bx + 127, groundY - 36, 108, 18); // mattress
+                    ctx.fillStyle = "#ec4899";
+                    roundRect(ctx, bx + 150, groundY - 38, 85, 22, 6, true, false); // pink blanket
+                    // Pillow
+                    ctx.fillStyle = "#fef08a";
+                    roundRect(ctx, bx + 129, groundY - 45, 24, 11, 5, true, false);
+
+                    // MIRIAM (THE TWIN SISTER!) SITTING ON THE BED WATCHING ELISHEVA RUN
+                    const mx = bx + 178;
+                    const my = groundY - 72;
+                    // Miriam's Hair
+                    ctx.fillStyle = "#5c3a21";
+                    ctx.beginPath();
+                    ctx.arc(mx, my + 8, 12, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Miriam's Face
+                    ctx.fillStyle = "#fde6d8";
+                    ctx.beginPath();
+                    ctx.arc(mx + 2, my + 9, 10, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Eyes looking toward Elisheva (right)
+                    ctx.fillStyle = "#1e293b";
+                    ctx.beginPath();
+                    ctx.arc(mx + 6, my + 7, 1.8, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Smile
+                    ctx.strokeStyle = "#e11d48";
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(mx + 5, my + 11, 3, 0, Math.PI);
+                    ctx.stroke();
+                    // Miriam's Dress/Shirt sitting on bed
+                    ctx.fillStyle = "#a855f7";
+                    roundRect(ctx, mx - 8, my + 19, 20, 20, 6, true, false);
+
+                    // Speech bubble above Miriam
+                    ctx.fillStyle = "#ffffff";
+                    ctx.strokeStyle = "#db2777";
+                    ctx.lineWidth = 1.5;
+                    roundRect(ctx, mx - 42, my - 30, 92, 22, 8, true, true);
+                    ctx.fillStyle = "#be185d";
+                    ctx.font = "bold 10px Heebo, sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("מרים: רוצי אלישבע! 👯‍♀️", mx + 4, my - 15);
+                }
+            } else if (lvl === 7) {
+                // STAGE 7: קניות וסידורים לחתונה (Bridal Shopping Street)
+                ctx.fillStyle = "#f3e8ff";
+                ctx.fillRect(0, 0, cw, groundY);
+
+                for (let sx = -200 + (scrollMed % 270); sx < cw + 200; sx += 270) {
+                    // Boutique storefront
+                    ctx.fillStyle = "#ffffff";
+                    ctx.strokeStyle = "#a855f7";
+                    ctx.lineWidth = 3;
+                    roundRect(ctx, sx + 20, groundY - 125, 160, 125, 10, true, true);
+                    // Awning
+                    ctx.fillStyle = "#ec4899";
+                    ctx.fillRect(sx + 15, groundY - 135, 170, 18);
+                    // Display window with bridal dress & shopping bags
+                    ctx.fillStyle = "#fdf4ff";
+                    ctx.fillRect(sx + 35, groundY - 102, 130, 72);
+                    ctx.font = "28px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("👗  🛍️  👠", sx + 100, groundY - 58);
+                }
+            } else if (lvl === 8) {
+                // STAGE 8: מדידות והכנות אחרונות (Bridal Salon & Mirrors)
+                ctx.fillStyle = "#ffe4e6";
+                ctx.fillRect(0, 0, cw, groundY);
+
+                for (let bx = -180 + (scrollMed % 260); bx < cw + 180; bx += 260) {
+                    // Ornate Gold Oval Mirror
+                    ctx.fillStyle = "#e0f2fe";
+                    ctx.strokeStyle = "#f59e0b";
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.ellipse(bx + 65, groundY - 75, 28, 52, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Flower stand & sparkles
+                    ctx.font = "26px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("💐", bx + 145, groundY - 35);
+                    ctx.fillText("✨", bx + 115, groundY - 110);
+                }
+            } else if (lvl === 9) {
+                // STAGE 9: בדרך לאולם (Twilight Festive Boulevard)
+                const nightGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+                nightGrad.addColorStop(0, "#1e1b4b");
+                nightGrad.addColorStop(1, "#4c1d95");
+                ctx.fillStyle = nightGrad;
+                ctx.fillRect(0, 0, cw, groundY);
+
+                // Stars & Festive String Lights
+                ctx.fillStyle = "#fde047";
+                for (let lx = -60 + (scrollSlow % 80); lx < cw + 60; lx += 80) {
+                    ctx.beginPath();
+                    ctx.arc(lx, 32 + Math.sin(lx * 0.05) * 8, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Palm trees & Wedding Car
+                for (let px = -180 + (scrollMed % 260); px < cw + 180; px += 260) {
+                    ctx.font = "44px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("🌴", px + 40, groundY - 10);
+                    ctx.font = "32px sans-serif";
+                    ctx.fillText("🚘💐", px + 145, groundY - 8);
+                }
+            } else {
+                // STAGE 10: מתחת לחופה (רמת אלופות!) - Grand Illuminated Chuppah
+                const hallGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+                hallGrad.addColorStop(0, "#881337");
+                hallGrad.addColorStop(0.6, "#be123c");
+                hallGrad.addColorStop(1, "#ffe4e6");
+                ctx.fillStyle = hallGrad;
+                ctx.fillRect(0, 0, cw, groundY);
+
+                // Golden Chandeliers
+                for (let cx = -120 + (scrollSlow % 220); cx < cw + 120; cx += 220) {
+                    ctx.font = "28px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("🕯️✨🕯️", cx + 60, 38);
+                }
+
+                // Grand Floral Chuppah Canopy
+                for (let hx = -200 + (scrollMed % 320); hx < cw + 200; hx += 320) {
+                    // Gold poles
+                    ctx.fillStyle = "#fbbf24";
+                    ctx.fillRect(hx + 30, groundY - 135, 6, 135);
+                    ctx.fillRect(hx + 160, groundY - 135, 6, 135);
+                    // White & Gold Canopy
+                    ctx.fillStyle = "#ffffff";
+                    roundRect(ctx, hx + 20, groundY - 150, 156, 22, 10, true, false);
+                    ctx.strokeStyle = "#f59e0b";
+                    ctx.lineWidth = 3;
+                    roundRect(ctx, hx + 20, groundY - 150, 156, 22, 10, false, true);
+                    ctx.font = "20px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("🌸💍🌸", hx + 98, groundY - 133);
+                    ctx.fillText("🤵🏻 ❤️ 👰🏻‍♀️", hx + 98, groundY - 22);
+                }
+            }
+
+            // Ground Bar styled per stage
+            const cfg = getLevelConfig(lvl);
+            ctx.fillStyle = cfg.groundMain;
+            ctx.fillRect(0, groundY, cw, ch - groundY);
+
+            ctx.fillStyle = cfg.groundTop;
+            ctx.fillRect(0, groundY, cw, 6);
+
+            ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+            const offset = (game.frame * game.speed) % 60;
+            for (let gx = -60 + offset; gx < cw + 60; gx += 60) {
+                ctx.fillRect(gx, groundY + 18, 28, 4);
+            }
+        }
+
+        function drawBride(b) {
+            ctx.save();
+            const cx = b.x + b.width / 2;
+            const cy = b.y;
+            const bounce = b.y >= groundY - b.height - 1 ? Math.sin(game.frame * 0.3) * 2.5 : 0;
+
+            // Flowing Wedding Veil
+            ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+            ctx.beginPath();
+            ctx.moveTo(cx + 4, cy + 12 + bounce);
+            ctx.quadraticCurveTo(cx + 36, cy + 8 + bounce, cx + 44 + Math.sin(game.frame * 0.25) * 5, cy + 44 + bounce);
+            ctx.quadraticCurveTo(cx + 22, cy + 48 + bounce, cx + 6, cy + 28 + bounce);
+            ctx.fill();
+
+            // Wedding Dress
+            ctx.fillStyle = "#ffffff";
+            ctx.strokeStyle = "#f9a8d4";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx - 8, cy + 26 + bounce);
+            ctx.lineTo(cx + 8, cy + 26 + bounce);
+            ctx.lineTo(cx + 20, cy + 62 + bounce);
+            ctx.lineTo(cx - 20, cy + 62 + bounce);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Gold Belt
+            ctx.fillStyle = "#fbbf24";
+            ctx.fillRect(cx - 9, cy + 34 + bounce, 18, 4);
+
+            // Hair
+            ctx.fillStyle = "#5c3a21";
+            ctx.beginPath();
+            ctx.arc(cx + 2, cy + 14 + bounce, 13, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Face
+            ctx.fillStyle = "#fde6d8";
+            ctx.beginPath();
+            ctx.arc(cx - 2, cy + 15 + bounce, 11, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Eye
+            ctx.fillStyle = "#1e293b";
+            ctx.beginPath();
+            ctx.arc(cx - 6, cy + 13 + bounce, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Blush
+            ctx.fillStyle = "#f472b6";
+            ctx.beginPath();
+            ctx.arc(cx - 4, cy + 17 + bounce, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Golden Tiara
+            ctx.fillStyle = "#f59e0b";
+            ctx.beginPath();
+            ctx.moveTo(cx - 9, cy + 5 + bounce);
+            ctx.lineTo(cx - 5, cy - 2 + bounce);
+            ctx.lineTo(cx, cy + 3 + bounce);
+            ctx.lineTo(cx + 5, cy - 2 + bounce);
+            ctx.lineTo(cx + 8, cy + 5 + bounce);
+            ctx.closePath();
+            ctx.fill();
+
+            // Bouquet
+            ctx.font = "16px sans-serif";
+            ctx.fillText("💐", cx - 22, cy + 44 + bounce);
+
+            // Shoes
+            const legSwing = Math.sin(game.frame * 0.35) * 6;
+            ctx.fillStyle = "#ec4899";
+            ctx.beginPath();
+            ctx.arc(cx - 6 + legSwing, cy + 65, 4, 0, Math.PI * 2);
+            ctx.arc(cx + 6 - legSwing, cy + 65, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawObstacle(obs) {
+            ctx.save();
+            if (obs.collectedBonus) ctx.globalAlpha = 0.45;
+
+            ctx.fillStyle = obs.type.bg;
+            ctx.strokeStyle = obs.type.color;
+            ctx.lineWidth = 3;
+            roundRect(ctx, obs.x, obs.y, obs.width, obs.height, 12, true, true);
+
+            ctx.font = "26px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(obs.type.icon, obs.x + obs.width / 2, obs.y + obs.height / 2 + 10);
+
+            ctx.font = "bold 12px Heebo, sans-serif";
+            const textWidth = ctx.measureText(obs.type.label).width;
+            const badgeW = textWidth + 18;
+            const badgeH = 23;
+            const badgeX = obs.x + obs.width / 2 - badgeW / 2;
+            const badgeY = obs.y - 31;
+
+            ctx.fillStyle = obs.type.color;
+            roundRect(ctx, badgeX, badgeY, badgeW, badgeH, 10, true, false);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(obs.type.label, obs.x + obs.width / 2, badgeY + 15);
+            ctx.restore();
+        }
+
+        function drawCollectible(item) {
+            ctx.save();
+            const hover = Math.sin(game.frame * 0.12 + item.x * 0.05) * 4;
+            ctx.font = item.special ? "28px sans-serif" : "24px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(item.icon, item.x + item.size / 2, item.y + item.size / 2 + 8 + hover);
+            ctx.restore();
+        }
+
+        function updateAndDraw() {
+            ctx.clearRect(0, 0, cw, ch);
+            drawStageBackground(game.currentLevel);
+
+            if (game.running) {
+                game.frame++;
+
+                bride.y += bride.vy;
+                if (bride.y + bride.height < groundY) {
+                    bride.vy += bride.gravity;
+                } else {
+                    bride.y = groundY - bride.height;
+                    bride.vy = 0;
+                    bride.jumpsLeft = 2;
+                }
+
+                game.nextObstacleTimer--;
+                if (game.nextObstacleTimer <= 0) {
+                    const type = OBSTACLE_TYPES[Math.floor(Math.random() * OBSTACLE_TYPES.length)];
+                    const obsH = 46 + Math.floor(Math.random() * 14);
+                    game.obstacles.push({
+                        x: -55,
+                        y: groundY - obsH,
+                        width: 44,
+                        height: obsH,
+                        type,
+                        collectedBonus: false
+                    });
+                    const minGap = Math.max(54, 112 - game.speed * 3.8);
+                    game.nextObstacleTimer = minGap + Math.floor(Math.random() * 52);
+                }
+
+                game.nextCoinTimer--;
+                if (game.nextCoinTimer <= 0) {
+                    const rand = Math.random();
+                    let item = { icon: "🪙", value: 10, special: false };
+                    if (rand > 0.9) item = { icon: "💍", value: 500, special: true };
+                    else if (rand > 0.76) item = { icon: "💐", value: 300, special: true };
+
+                    const heightOffset = Math.random() > 0.45 ? 115 : 48;
+                    game.collectibles.push({
+                        x: -35,
+                        y: groundY - heightOffset,
+                        size: 30,
+                        ...item
+                    });
+                    game.nextCoinTimer = 30 + Math.floor(Math.random() * 32);
+                }
+
+                for (let i = game.obstacles.length - 1; i >= 0; i--) {
+                    const obs = game.obstacles[i];
+                    obs.x += game.speed;
+
+                    const pad = 8;
+                    const collided =
+                        bride.x + pad < obs.x + obs.width - pad &&
+                        bride.x + bride.width - pad > obs.x + pad &&
+                        bride.y + pad < obs.y + obs.height - pad &&
+                        bride.y + bride.height - pad > obs.y + pad;
+
+                    if (collided) {
+                        if (obs.type.isBonus) {
+                            if (!obs.collectedBonus) {
+                                obs.collectedBonus = true;
+                                const bonusAmt = obs.type.bonusValue || 10;
+                                game.runCoins += bonusAmt;
+                                document.getElementById("runCoinsDisplay").textContent = formatNumber(game.runCoins);
+                                playCoinSound(true);
+                                spawnSparkles(obs.x + 22, obs.y + 15, "#10b981", 14);
+                                addFloatingText(obs.x + 22, obs.y - 35, `+${bonusAmt} בונוס חברות! 💖`, "#059669");
+                                updateLevelProgression();
+                            }
+                        } else {
+                            endGame(obs.type.label);
+                        }
+                    }
+
+                    if (obs.x > cw + 100) {
+                        game.obstacles.splice(i, 1);
+                    }
+                }
+
+                for (let i = game.collectibles.length - 1; i >= 0; i--) {
+                    const c = game.collectibles[i];
+                    c.x += game.speed;
+
+                    if (
+                        bride.x < c.x + c.size &&
+                        bride.x + bride.width > c.x &&
+                        bride.y < c.y + c.size &&
+                        bride.y + bride.height > c.y
+                    ) {
+                        game.runCoins += c.value;
+                        document.getElementById("runCoinsDisplay").textContent = formatNumber(game.runCoins);
+                        playCoinSound(c.special);
+                        spawnSparkles(c.x + 15, c.y + 15, c.special ? "#ec4899" : "#f59e0b", c.special ? 14 : 7);
+                        if (c.special) {
+                            addFloatingText(c.x + 15, c.y, `+${c.value} 🪙`, "#d97706");
+                        }
+                        game.collectibles.splice(i, 1);
+                        updateLevelProgression();
+                        continue;
+                    }
+
+                    if (c.x > cw + 60) {
+                        game.collectibles.splice(i, 1);
+                    }
+                }
+            }
+
+            game.collectibles.forEach(drawCollectible);
+            game.obstacles.forEach(drawObstacle);
+            drawBride(bride);
+
+            // Particles
+            for (let i = game.particles.length - 1; i >= 0; i--) {
+                const p = game.particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life--;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                if (p.life <= 0) game.particles.splice(i, 1);
+            }
+
+            // Floating Bonus Texts
+            for (let i = game.floatingTexts.length - 1; i >= 0; i--) {
+                const ft = game.floatingTexts[i];
+                ft.y -= 1.1;
+                ft.life--;
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, ft.life / 20);
+                ctx.font = "900 15px Heebo, sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#ffffff";
+                ctx.strokeStyle = ft.color;
+                ctx.lineWidth = 4;
+                ctx.strokeText(ft.text, ft.x, ft.y);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+                if (ft.life <= 0) game.floatingTexts.splice(i, 1);
+            }
+
+            requestAnimationFrame(updateAndDraw);
+        }
+
+        // ==========================================
+        // 8. EVENT LISTENERS & BOOTSTRAP
+        // ==========================================
+        document.getElementById("startGameBtn").addEventListener("click", startGame);
+        document.getElementById("playAgainBtn").addEventListener("click", startGame);
+        document.getElementById("roundShareBtn").addEventListener("click", () => {
+            copyInviteText(`צברתי בסיבוב האחרון *${formatNumber(game.runCoins)} מטבעות* לקופה המשותפת! 🪙\n`);
+        });
+
+        canvas.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            jumpBride();
+        });
+
+        window.addEventListener("keydown", (e) => {
+            if (e.code === "Space" || e.code === "ArrowUp") {
+                const activeTag = document.activeElement ? document.activeElement.tagName : "";
+                if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+                e.preventDefault();
+                if (game.running) {
+                    jumpBride();
+                } else if (!document.getElementById("startOverlay").classList.contains("hidden")) {
+                    startGame();
+                } else if (!document.getElementById("gameOverOverlay").classList.contains("hidden")) {
+                    startGame();
+                }
+            }
+        });
+
+        setInterval(() => {
+            if (state.playerName) sendHeartbeat(true);
+            renderLeaderboardAndOnlineStrip();
+            renderLiveTypingBanner();
+        }, 12000);
+
+        setInterval(() => {
+            if (state.firebaseUrl) pollCloudData();
+        }, 5000);
+
+        window.addEventListener("beforeunload", () => {
+            sendHeartbeat(false);
+            setWishTypingStatus(false);
+        });
+
+        // Bootstrap
+        loadSavedSettings();
+        loadFromLocalStorage();
+        resizeCanvas();
+        resetBridePosition();
+        renderLevelsMapStrip(1);
+        setupPlayerIdentity();
+        recalculateAndRenderAll();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        requestAnimationFrame(updateAndDraw);
+
+        if (state.playerName) {
+            registerOrUpdateParticipant(state.playerName, 0);
+        }
+        if (state.firebaseUrl) {
+            pollCloudData();
+        }
+    </script>
+</body>
+</html>
