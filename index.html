@@ -15,7 +15,7 @@
     <style>
         body {
             font-family: 'Heebo', sans-serif;
-            background: linear-gradient(135deg, #fff5f7 0%, #ffe4ec 45%, #fff9e6 100%);
+            background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 50%, #4c0519 100%);
             min-height: 100vh;
             overflow-x: hidden;
             user-select: none;
@@ -69,7 +69,7 @@
 <body class="text-slate-800 pb-8">
 
     <!-- Toast Notification Banner -->
-    <div id="toast" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 pointer-events-none">
+    <div id="toast" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 pointer-events-none hidden">
         <div class="bg-slate-900 text-white px-6 py-3 rounded-full shadow-2xl border-2 border-amber-400 flex items-center gap-2 text-sm sm:text-base font-bold">
             <span id="toastIcon">✅</span>
             <span id="toastMsg">החיבור לענן האונליין נשמר! כעת הורידי את הקובץ המוכן לחברות</span>
@@ -92,7 +92,7 @@
     </div>
 
     <!-- Cloud Sync Setup & Export Modal -->
-    <div id="cloudModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div id="cloudModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
         <div class="glass-card rounded-3xl p-6 sm:p-7 max-w-lg w-full text-right relative">
             <button type="button" id="closeCloudModalBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-pink-100 text-pink-700 font-bold hover:bg-pink-200 cursor-pointer">✕</button>
             <div class="text-center mb-4">
@@ -167,7 +167,7 @@
     </div>
 
     <!-- Wishes Modal (קיר ברכות לאלישבע ובניה) -->
-    <div id="wishModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div id="wishModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="glass-card rounded-3xl p-6 sm:p-7 max-w-md w-full text-center relative">
             <button type="button" id="closeWishModalBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-pink-100 text-pink-700 font-bold hover:bg-pink-200 cursor-pointer">✕</button>
             <div class="text-4xl mb-2">💌💍</div>
@@ -466,17 +466,17 @@
                         <div class="bg-amber-50 p-2 rounded-2xl border border-amber-200">
                             <div class="text-xl">🪙</div>
                             <div class="text-xs font-black text-slate-700 mt-0.5">מטבע זהב</div>
-                            <div class="text-xs font-extrabold text-amber-600">+10</div>
+                            <div class="text-xs font-extrabold text-amber-600">+15</div>
                         </div>
                         <div class="bg-pink-50 p-2 rounded-2xl border border-pink-200">
                             <div class="text-xl">💐</div>
                             <div class="text-xs font-black text-slate-700 mt-0.5">זר כלה</div>
-                            <div class="text-xs font-extrabold text-pink-600">+300</div>
+                            <div class="text-xs font-extrabold text-pink-600">+200</div>
                         </div>
                         <div class="bg-sky-50 p-2 rounded-2xl border border-sky-200">
                             <div class="text-xl">💍</div>
                             <div class="text-xs font-black text-slate-700 mt-0.5">טבעת יהלום</div>
-                            <div class="text-xs font-extrabold text-sky-600">+500</div>
+                            <div class="text-xs font-extrabold text-sky-600">+350</div>
                         </div>
                     </div>
 
@@ -535,7 +535,7 @@
 
         <!-- Copyright Footer -->
         <footer class="text-center pt-2 pb-4">
-            <div class="inline-block glass-card px-6 py-3 rounded-full text-xs sm:text-sm font-extrabold text-pink-800 shadow-sm">
+            <div class="inline-block bg-white/95 px-6 py-3 rounded-full text-xs sm:text-sm font-extrabold text-pink-900 shadow-lg border border-amber-300">
                 © כל הזכויות שמורות לכיתה י"ד סמינר אקשטיין
             </div>
         </footer>
@@ -559,16 +559,16 @@
         const LOCAL_FB_URL_KEY = "elisheva_firebase_url_v4";
 
         const LEVELS = [
-            { level: 1, name: "בכיתה", icon: "🏫", minCoins: 0, speedMult: 1.0, groundMain: "#92400e", groundTop: "#fbbf24" },
-            { level: 2, name: "במגמת מחשבים", icon: "💻", minCoins: 150, speedMult: 1.12, groundMain: "#1e293b", groundTop: "#38bdf8" },
-            { level: 3, name: "במדרגות של הסמינר", icon: "🪜", minCoins: 350, speedMult: 1.24, groundMain: "#64748b", groundTop: "#cbd5e1" },
-            { level: 4, name: "בחצר הסמינר בהפסקה", icon: "🌳", minCoins: 600, speedMult: 1.36, groundMain: "#15803d", groundTop: "#4ade80" },
-            { level: 5, name: "בבית של אלישבע", icon: "🏡", minCoins: 900, speedMult: 1.48, groundMain: "#b45309", groundTop: "#fcd34d" },
-            { level: 6, name: "בחדר עם מרים (התאומה!)", icon: "👯‍♀️", minCoins: 1250, speedMult: 1.60, groundMain: "#db2777", groundTop: "#f9a8d4" },
-            { level: 7, name: "קניות וסידורים לחתונה", icon: "🛍️", minCoins: 1650, speedMult: 1.72, groundMain: "#7e22ce", groundTop: "#d8b4fe" },
-            { level: 8, name: "מדידות והכנות אחרונות", icon: "👗", minCoins: 2100, speedMult: 1.84, groundMain: "#be185d", groundTop: "#fbcfe8" },
-            { level: 9, name: "בדרך לאולם", icon: "🚗", minCoins: 2600, speedMult: 1.96, groundMain: "#312e81", groundTop: "#f59e0b" },
-            { level: 10, name: "מתחת לחופה (רמת אלופות!)", icon: "💒", minCoins: 3200, speedMult: 2.10, groundMain: "#be123c", groundTop: "#fde047" }
+            { level: 1, name: "בכיתה", icon: "🏫", minCoins: 0, speedMult: 1.12, groundMain: "#78350f", groundTop: "#fbbf24" },
+            { level: 2, name: "במגמת מחשבים", icon: "💻", minCoins: 1200, speedMult: 1.26, groundMain: "#0f172a", groundTop: "#38bdf8" },
+            { level: 3, name: "במדרגות של הסמינר", icon: "🪜", minCoins: 3000, speedMult: 1.40, groundMain: "#334155", groundTop: "#cbd5e1" },
+            { level: 4, name: "בחצר הסמינר בהפסקה", icon: "🌳", minCoins: 5500, speedMult: 1.54, groundMain: "#14532d", groundTop: "#4ade80" },
+            { level: 5, name: "בבית של אלישבע", icon: "🏡", minCoins: 8500, speedMult: 1.68, groundMain: "#92400e", groundTop: "#fcd34d" },
+            { level: 6, name: "בחדר עם מרים (התאומה!)", icon: "👯‍♀️", minCoins: 12000, speedMult: 1.82, groundMain: "#9d174d", groundTop: "#f9a8d4" },
+            { level: 7, name: "קניות וסידורים לחתונה", icon: "🛍️", minCoins: 16500, speedMult: 1.96, groundMain: "#581c87", groundTop: "#d8b4fe" },
+            { level: 8, name: "מדידות והכנות אחרונות", icon: "👗", minCoins: 22000, speedMult: 2.10, groundMain: "#831843", groundTop: "#fbcfe8" },
+            { level: 9, name: "בדרך לאולם", icon: "🚗", minCoins: 29000, speedMult: 2.25, groundMain: "#1e1b4b", groundTop: "#f59e0b" },
+            { level: 10, name: "מתחת לחופה (רמת אלופות!)", icon: "💒", minCoins: 38000, speedMult: 2.42, groundMain: "#881337", groundTop: "#fde047" }
         ];
 
         // Obstacles: Efrat Gueta and Miriam (the twin) give +10 bonus points instead of ending the run!
@@ -1187,9 +1187,6 @@
         // ==========================================
         function setupPlayerIdentity() {
             updatePlayerHeaderControls();
-            if (!state.playerName) {
-                document.getElementById("nameModal").classList.remove("hidden");
-            }
             checkDailyBonusStatus();
         }
 
@@ -1331,6 +1328,9 @@
             document.getElementById("wishModal").classList.add("hidden");
             clearTimeout(typingThrottleTimer);
             setWishTypingStatus(false);
+            if (!state.playerName) {
+                document.getElementById("nameModal").classList.remove("hidden");
+            }
         });
         document.getElementById("wishAuthorInput").addEventListener("input", notifyTypingActivity);
         document.getElementById("wishTextInput").addEventListener("input", notifyTypingActivity);
@@ -1351,6 +1351,9 @@
             if (!text) { showToast("כתבי ברכה קצרה לאלישבע ובניה ✍️", "⚠️"); return; }
             clearTimeout(typingThrottleTimer);
             document.getElementById("wishModal").classList.add("hidden");
+            if (!state.playerName) {
+                await registerOrUpdateParticipant(author, 0);
+            }
             await publishWish(author, state.selectedEmoji, text);
             playCoinSound(true);
             triggerConfetti();
@@ -1530,7 +1533,7 @@
             resizeCanvas();
             resetBridePosition();
             game.running = true;
-            game.baseSpeed = cw < 500 ? 4.5 : 5.4;
+            game.baseSpeed = cw < 500 ? 5.2 : 6.2;
             game.speed = game.baseSpeed;
             game.runCoins = 0;
             game.currentLevel = 1;
@@ -1591,8 +1594,11 @@
             const scrollMed = (game.frame * game.speed * 0.55);
 
             if (lvl === 1) {
-                // STAGE 1: בכיתה (Classroom with green chalkboard, windows, wooden desks)
-                ctx.fillStyle = "#fef9c3";
+                // STAGE 1: בכיתה (Deep warm twilight classroom so bright items pop)
+                const clsGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+                clsGrad.addColorStop(0, "#1e293b");
+                clsGrad.addColorStop(1, "#334155");
+                ctx.fillStyle = clsGrad;
                 ctx.fillRect(0, 0, cw, groundY);
 
                 // Classroom windows
@@ -1675,7 +1681,7 @@
                 }
             } else if (lvl === 3) {
                 // STAGE 3: במדרגות של הסמינר (Crowded Seminary Stairwell)
-                ctx.fillStyle = "#f1f5f9";
+                ctx.fillStyle = "#1e293b";
                 ctx.fillRect(0, 0, cw, groundY);
 
                 // Diagonal Staircase Structure & Railings
@@ -1714,8 +1720,8 @@
             } else if (lvl === 4) {
                 // STAGE 4: בחצר הסמינר בהפסקה (Synthetic Turf Courtyard with Trees)
                 const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
-                skyGrad.addColorStop(0, "#7dd3fc");
-                skyGrad.addColorStop(1, "#e0f2fe");
+                skyGrad.addColorStop(0, "#0c4a6e");
+                skyGrad.addColorStop(1, "#0369a1");
                 ctx.fillStyle = skyGrad;
                 ctx.fillRect(0, 0, cw, groundY);
 
@@ -1770,7 +1776,7 @@
                 }
             } else if (lvl === 5) {
                 // STAGE 5: בבית של אלישבע (Cozy Home Interior)
-                ctx.fillStyle = "#fffbeb";
+                ctx.fillStyle = "#292524";
                 ctx.fillRect(0, 0, cw, groundY);
 
                 // Wallpaper vertical stripes
@@ -1808,8 +1814,8 @@
             } else if (lvl === 6) {
                 // STAGE 6: בחדר עם מרים (התאומה!) - Twin bedroom with Miriam sitting on the bed watching her!
                 const roomGrad = ctx.createLinearGradient(0, 0, 0, groundY);
-                roomGrad.addColorStop(0, "#fdf2f8");
-                roomGrad.addColorStop(1, "#fce7f3");
+                roomGrad.addColorStop(0, "#3b0764");
+                roomGrad.addColorStop(1, "#500724");
                 ctx.fillStyle = roomGrad;
                 ctx.fillRect(0, 0, cw, groundY);
 
@@ -1884,7 +1890,7 @@
                 }
             } else if (lvl === 7) {
                 // STAGE 7: קניות וסידורים לחתונה (Bridal Shopping Street)
-                ctx.fillStyle = "#f3e8ff";
+                ctx.fillStyle = "#2e1065";
                 ctx.fillRect(0, 0, cw, groundY);
 
                 for (let sx = -200 + (scrollMed % 270); sx < cw + 200; sx += 270) {
@@ -1905,7 +1911,7 @@
                 }
             } else if (lvl === 8) {
                 // STAGE 8: מדידות והכנות אחרונות (Bridal Salon & Mirrors)
-                ctx.fillStyle = "#ffe4e6";
+                ctx.fillStyle = "#4c0519";
                 ctx.fillRect(0, 0, cw, groundY);
 
                 for (let bx = -180 + (scrollMed % 260); bx < cw + 180; bx += 260) {
@@ -2110,9 +2116,26 @@
         function drawCollectible(item) {
             ctx.save();
             const hover = Math.sin(game.frame * 0.12 + item.x * 0.05) * 4;
-            ctx.font = item.special ? "28px sans-serif" : "24px sans-serif";
+            const cx = item.x + item.size / 2;
+            const cy = item.y + item.size / 2 + hover;
+            const radius = item.special ? 20 : 16;
+
+            // High-contrast glowing backdrop so bouquet & ring stand out sharply
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.fillStyle = item.icon === "💍"
+                ? "rgba(224, 242, 254, 0.95)"
+                : item.icon === "💐"
+                ? "rgba(255, 228, 230, 0.95)"
+                : "rgba(254, 243, 199, 0.92)";
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = item.icon === "💍" ? "#38bdf8" : item.icon === "💐" ? "#f43f5e" : "#f59e0b";
+            ctx.stroke();
+
+            ctx.font = item.special ? "26px sans-serif" : "21px sans-serif";
             ctx.textAlign = "center";
-            ctx.fillText(item.icon, item.x + item.size / 2, item.y + item.size / 2 + 8 + hover);
+            ctx.fillText(item.icon, cx, cy + 8);
             ctx.restore();
         }
 
@@ -2144,16 +2167,16 @@
                         type,
                         collectedBonus: false
                     });
-                    const minGap = Math.max(54, 112 - game.speed * 3.8);
-                    game.nextObstacleTimer = minGap + Math.floor(Math.random() * 52);
+                    const minGap = Math.max(44, 96 - game.speed * 3.6);
+                    game.nextObstacleTimer = minGap + Math.floor(Math.random() * 40);
                 }
 
                 game.nextCoinTimer--;
                 if (game.nextCoinTimer <= 0) {
                     const rand = Math.random();
-                    let item = { icon: "🪙", value: 10, special: false };
-                    if (rand > 0.9) item = { icon: "💍", value: 500, special: true };
-                    else if (rand > 0.76) item = { icon: "💐", value: 300, special: true };
+                    let item = { icon: "🪙", value: 15, special: false };
+                    if (rand > 0.95) item = { icon: "💍", value: 350, special: true };
+                    else if (rand > 0.86) item = { icon: "💐", value: 200, special: true };
 
                     const heightOffset = Math.random() > 0.45 ? 115 : 48;
                     game.collectibles.push({
