@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>משימת 20 המיליון של אלישבע ובניה 💍</title>
+    <title>משימת 5 המיליון של אלישבע ובניה 💍</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Heebo & Rubik -->
@@ -143,29 +143,65 @@
         </div>
     </div>
 
-    <!-- Victory / 20,000,000 Certificate Modal -->
-    <div id="certificateModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-gradient-to-b from-amber-50 via-white to-pink-50 border-4 border-amber-400 rounded-3xl p-6 sm:p-8 max-w-lg w-full text-center shadow-2xl relative">
-            <button type="button" id="closeCertBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-pink-100 text-pink-700 font-bold hover:bg-pink-200 cursor-pointer">✕</button>
-            <div class="text-5xl mb-2">👑💍🥂</div>
-            <div class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs mb-2">תעודת הוקרה רשמית</div>
-            <h2 class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-amber-600 mb-3">
-                הגענו ל-20,000,000 מטבעות!
-            </h2>
-            <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4 font-medium">
-                לכבוד החתונה של <strong>אלישבע ובניה</strong> ב-<strong>15.03.2027</strong>,<br>
-                כל החברות התגייסו באהבה, קפצו מעל כל המכשולים והוכיחו שאין על החברות של הכלה!
-            </p>
-            <div class="bg-white/90 rounded-2xl p-4 border border-amber-200 mb-5">
-                <div class="text-xs text-slate-500 font-bold">סך הקופה המשותפת שנאספה</div>
-                <div id="certTotalCoins" class="text-3xl font-black text-amber-600 mt-1">0 🪙</div>
+    <!-- Ultra-Festive Grand Finale Victory Modal (5,000,000 Coins!) -->
+    <div id="certificateModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden overflow-y-auto">
+        <div class="fixed inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
+            <div class="w-[650px] h-[650px] rounded-full bg-gradient-to-tr from-amber-500/20 via-pink-500/20 to-yellow-300/20 blur-3xl animate-pulse"></div>
+        </div>
+
+        <div class="bg-gradient-to-b from-amber-50 via-white to-pink-50 border-4 border-amber-400 rounded-3xl p-5 sm:p-8 max-w-xl w-full text-center shadow-[0_0_60px_rgba(251,191,36,0.65)] relative z-10 my-auto">
+            <button type="button" id="closeCertBtn" class="absolute top-3.5 left-3.5 w-9 h-9 rounded-full bg-pink-100 text-pink-700 font-bold hover:bg-pink-200 cursor-pointer shadow-sm">✕</button>
+            
+            <div class="flex justify-center items-center gap-2 text-4xl sm:text-5xl mb-2 animate-bounce">
+                <span>🎊</span><span>👰🏻‍♀️</span><span>💍</span><span>🤵🏻</span><span>🥂</span>
             </div>
+
+            <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full gold-gradient text-white font-black text-xs sm:text-sm shadow-md mb-2">
+                <span>👑</span>
+                <span>המשימה הושלמה בהצלחה היסטורית!</span>
+                <span>👑</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-amber-500 to-rose-600 mb-2 leading-tight">
+                מזל טוב! הגענו ל-5,000,000 מטבעות! 🎆
+            </h2>
+
+            <div class="bg-gradient-to-r from-pink-100/90 via-amber-100/90 to-pink-100/90 border border-amber-300 rounded-2xl px-4 py-2 mb-3">
+                <p class="text-pink-900 font-black text-sm sm:text-base">
+                    🎶 קול ששון וקול שמחה, קול חתן וקול כלה! 🎶
+                </p>
+            </div>
+
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4 font-semibold">
+                לכבוד החתונה של <strong>אלישבע ובניה</strong> ב-<strong>15.03.2027</strong>,<br>
+                כל החברות התגייסו יחד באהבה ענקית, עברו את כל המכשולים והוכיחו שאין על החברות של הכלה! 💖
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <div class="bg-gradient-to-br from-amber-100 to-yellow-50 rounded-2xl p-3.5 border-2 border-amber-400 shadow-inner flex flex-col justify-center">
+                    <div class="text-xs text-amber-900 font-extrabold">💰 סך הקופה המשותפת שנאספה</div>
+                    <div id="certTotalCoins" class="text-2xl sm:text-3xl font-black text-amber-600 mt-1">5,000,000 🪙</div>
+                    <div class="text-[11px] font-bold text-emerald-700 mt-0.5">100% היעד הושלם! ✅</div>
+                </div>
+                <div class="bg-white/95 rounded-2xl p-3.5 border-2 border-pink-200 text-right">
+                    <div class="text-xs text-pink-800 font-black mb-1.5 text-center">🏆 מובילות הניצחון:</div>
+                    <div id="certTopChampions" class="space-y-1 text-xs font-extrabold text-slate-700">
+                        <div>🥇 כל החברות האלופות!</div>
+                    </div>
+                </div>
+            </div>
+
             <div class="flex flex-col gap-2">
-                <button type="button" id="replayFireworksBtn" class="w-full py-2.5 rounded-2xl gold-gradient text-white font-black text-sm shadow-md hover:scale-[1.02] transition cursor-pointer">
-                    🎆 הפעילי שוב זיקוקים ומחיאות כפיים! 👏
-                </button>
-                <button type="button" id="certShareBtn" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base shadow-lg transition cursor-pointer">
-                    שתפי את הניצחון עם החברות 📲
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" id="replayFireworksBtn" class="py-3 px-3 rounded-2xl gold-gradient text-white font-black text-sm shadow-lg hover:scale-[1.02] active:scale-95 transition cursor-pointer">
+                        🎆 זיקוקים ומחיאות כפיים! 👏
+                    </button>
+                    <button type="button" id="playWeddingMusicBtn" class="py-3 px-3 rounded-2xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-black text-sm shadow-lg hover:scale-[1.02] active:scale-95 transition cursor-pointer">
+                        🎵 נגני שוב מנגינת חתונה! 🎶
+                    </button>
+                </div>
+                <button type="button" id="certShareBtn" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base shadow-lg hover:scale-[1.01] active:scale-95 transition cursor-pointer">
+                    שתפי את הניצחון והחגיגה עם כל החברות 📲
                 </button>
             </div>
         </div>
@@ -243,7 +279,7 @@
                         <span>💌</span>
                         <span>כתבי ברכה לאלישבע</span>
                     </button>
-                    <button type="button" id="soundToggleBtn" class="px-3 py-2 rounded-full bg-amber-100 text-amber-800 hover:bg-amber-200 transition text-xs sm:text-sm font-bold cursor-pointer" title="השתק / הפעל צלילים">
+                    <button type="button" id="soundToggleBtn" class="px-3 py-2 rounded-full bg-amber-100 text-amber-800 hover:bg-amber-200 transition text-xs sm:text-sm font-bold cursor-pointer" title="השתק / הפעל צלילים ומוזיקת מתח">
                         🔊 צליל פעיל
                     </button>
                     <button type="button" id="shareInviteBtn" class="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5 transition active:scale-95 cursor-pointer">
@@ -254,10 +290,10 @@
             </div>
 
             <h1 class="text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-l from-pink-600 via-rose-500 to-amber-600 mb-2">
-                משימת 20 המיליון של אלישבע ובניה 💍
+                משימת 5 המיליון של אלישבע ובניה 💍
             </h1>
             <p class="text-slate-700 font-bold text-sm sm:text-lg max-w-3xl mx-auto leading-snug bg-amber-50/90 px-4 py-2.5 rounded-2xl border border-amber-200/80">
-                "אלישבע ובניה מתחתנים! כל החברות מתגייסות יחד למשימת 20 המיליון — אוספות מטבעות באהבה עד היום הגדול!"
+                "אלישבע ובניה מתחתנים! כל החברות מתגייסות יחד למשימת 5 המיליון — אוספות מטבעות באהבה עד היום הגדול!"
             </p>
 
             <!-- Live Countdown to 15.03.2027 -->
@@ -286,7 +322,6 @@
 
         <!-- Shared Community Pot Progress & Daily Gift -->
         <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <!-- Shared Pot Card -->
             <div class="lg:col-span-2 glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div>
@@ -294,15 +329,14 @@
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
                             קופה משותפת אונליין לכל החברות
                         </span>
-                        <h2 class="text-lg sm:text-xl font-black text-slate-800 mt-1">היעד לחתונה: 20,000,000 מטבעות 🪙</h2>
+                        <h2 class="text-lg sm:text-xl font-black text-slate-800 mt-1">היעד לחתונה: 5,000,000 מטבעות 🪙</h2>
                     </div>
                     <div class="text-left">
                         <div id="sharedPotCount" class="text-2xl sm:text-3xl font-black text-amber-600">0</div>
-                        <div class="text-xs font-bold text-slate-500">מתוך 20,000,000 (<span id="potPercentText">0.0%</span>)</div>
+                        <div class="text-xs font-bold text-slate-500">מתוך 5,000,000 (<span id="potPercentText">0.0%</span>)</div>
                     </div>
                 </div>
 
-                <!-- Progress Bar -->
                 <div class="w-full h-6 bg-pink-100 rounded-full overflow-hidden p-1 border border-pink-200 shadow-inner relative">
                     <div id="potProgressBar" class="h-full gold-gradient rounded-full transition-all duration-700 ease-out flex items-center justify-end px-2" style="width: 3%;">
                         <span class="text-[10px] font-black text-white drop-shadow">💍</span>
@@ -317,20 +351,18 @@
                 </div>
             </div>
 
-            <!-- Daily Bride Gift Card -->
             <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between items-center text-center bg-gradient-to-br from-amber-50/90 to-pink-50/90">
                 <div>
                     <div class="text-3xl mb-1">🎁</div>
                     <h3 class="font-black text-base sm:text-lg text-slate-800">בונוס כלה יומי</h3>
                     <p id="dailyBonusDesc" class="text-xs text-slate-600 mt-0.5">מתנת פתיחה יומית לקופה של אלישבע!</p>
                 </div>
-                <button type="button" id="claimDailyBtn" class="mt-3 w-full py-2.5 px-4 rounded-2xl gold-gradient text-white font-black text-sm shadow-md hover:scale-[1.02] active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">אספי 5,000 מטבעות חינם! 🪙</button>
+                <button type="button" id="claimDailyBtn" class="mt-3 w-full py-2.5 px-4 rounded-2xl gold-gradient text-white font-black text-sm shadow-md hover:scale-[1.02] active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">אספי 2,500 מטבעות חינם! 🪙</button>
             </div>
         </section>
 
         <!-- Main Game Canvas Area -->
         <section class="glass-card rounded-3xl p-3 sm:p-4 relative space-y-2.5">
-            <!-- Live Connected Players Strip Directly Above Canvas -->
             <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 text-xs font-black text-emerald-800">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
@@ -344,7 +376,6 @@
                 </div>
             </div>
 
-            <!-- Top HUD inside game container -->
             <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                 <div class="flex flex-wrap items-center gap-2">
                     <div class="bg-amber-100 border border-amber-300 px-3 py-1 rounded-xl flex items-center gap-1.5">
@@ -367,25 +398,22 @@
                 </div>
             </div>
 
-            <!-- Responsive Canvas Wrapper -->
             <div id="canvasWrapper" class="relative w-full h-[350px] sm:h-[410px] rounded-2xl overflow-hidden border-2 border-pink-200 shadow-inner">
                 <canvas id="gameCanvas" width="940" height="410"></canvas>
 
-                <!-- Level Up Floating Announcement Banner -->
                 <div id="levelUpBanner" class="hidden absolute top-4 left-1/2 z-20 pointer-events-none">
                     <div class="bg-slate-900/90 text-white px-5 py-2.5 rounded-2xl border-2 border-amber-400 shadow-2xl text-center">
-                        <div class="text-[11px] font-extrabold text-amber-300">עלית שלב! המהירות עולה 🚀</div>
+                        <div class="text-[11px] font-extrabold text-amber-300">עלית שלב! המהירות והמתח עולים 🚀🎶</div>
                         <div id="levelUpBannerText" class="text-base sm:text-lg font-black">שלב 2 – במגמת מחשבים 💻</div>
                     </div>
                 </div>
 
-                <!-- Start Overlay -->
                 <div id="startOverlay" class="absolute inset-0 bg-slate-900/45 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center z-10">
                     <div class="bg-white/95 rounded-3xl p-5 sm:p-6 max-w-md w-full shadow-2xl border-2 border-amber-300">
                         <div class="text-5xl mb-2">👰🏻‍♀️💨</div>
                         <h3 class="text-2xl font-black text-pink-600 mb-1">10 שלבים בדרך לחופה!</h3>
                         <p class="text-xs sm:text-sm text-slate-600 mb-3 font-medium leading-relaxed">
-                            עברי מהכיתה, למגמת מחשבים, למדרגות הסמינר, לחדר עם התאומה מרים ועד החופה!
+                            עברי מהכיתה, למגמת מחשבים, למדרגות הסמינר, לחדר עם התאומה מרים ועד החופה — עם מנגינת מתח שמתגברת משלב לשלב!
                             <br><span class="text-emerald-700 font-extrabold">טיפ: התנגשות באפרת גואטה או במרים התאומה נותנת +10 בונוס! 💖</span>
                         </p>
                         <button type="button" id="startGameBtn" class="w-full py-3.5 rounded-2xl gold-gradient text-white font-black text-lg shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
@@ -394,7 +422,6 @@
                     </div>
                 </div>
 
-                <!-- Game Over Overlay -->
                 <div id="gameOverOverlay" class="absolute inset-0 bg-slate-900/55 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center hidden z-10">
                     <div class="bg-white/95 rounded-3xl p-5 sm:p-6 max-w-sm w-full shadow-2xl border-2 border-pink-300">
                         <div class="text-4xl mb-1">😅💍</div>
@@ -421,16 +448,14 @@
                 </div>
             </div>
 
-            <!-- 10 Levels Map Strip -->
             <div class="bg-white/80 rounded-2xl p-2.5 border border-pink-100">
                 <div class="text-[11px] font-black text-slate-500 mb-1.5 px-1">🗺️ מפת 10 השלבים של אלישבע (מתקדמים אוטומטית ככל שצוברים מטבעות):</div>
-                <div id="levelsMapStrip" class="flex flex-wrap gap-1.5 text-[11px] font-bold"><span class="px-2.5 py-1 rounded-full border transition bg-purple-600 text-white border-purple-700 shadow-sm scale-105">🏫 1. בכיתה</span><span class="px-2.5 py-1 rounded-full border transition bg-slate-100 text-slate-500 border-slate-200">💻 2. במגמת מחשבים</span><span class="px-2.5 py-1 rounded-full border transition bg-slate-100 text-slate-500 border-slate-200">🪜 3. במדרגות של הסמינר</span><span class="px-2.5 py-1 rounded-full border transition bg-slate-100 text-slate-500 border-slate-200">🌳 4. בחצר הסמינר בהפסקה</span><span class="px-2.5 py-1 rounded-full border transition bg-slate-100 text-slate-500 border-slate-200">🏡 5. בבית של אלישבע</span><span class="px-2.5 py-1 rounded-full border transition bg-slate-100 text-slate-500 border-slate-200">👯‍♀️ 6. בחדר עם מרים (התאומה!)</span><span class="px-2.5 py-1 rounded-full border transition bg-slate-100 text-slate-500 border-slate-200">🛍️ 7. קניות וסידורים לחתונה</span><span class="px-2.5 py-1 rounded-full border transition bg-slate-100 text-slate-500 border-slate-200">👗 8. מדידות והכנות אחרונות</span><span class="px-2.5 py-1 rounded-full border transition bg-slate-100 text-slate-500 border-slate-200">🚗 9. בדרך לאולם</span><span class="px-2.5 py-1 rounded-full border transition bg-slate-100 text-slate-500 border-slate-200">💒 10. מתחת לחופה (רמת אלופות!)</span></div>
+                <div id="levelsMapStrip" class="flex flex-wrap gap-1.5 text-[11px] font-bold"></div>
             </div>
         </section>
 
         <!-- Live Online Leaderboard & Guide -->
         <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Live Leaderboard -->
             <div class="glass-card rounded-3xl p-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <h3 class="text-lg sm:text-xl font-black text-pink-700 flex items-center gap-2">
@@ -442,25 +467,9 @@
                         <span id="participantsCountBadge" class="text-xs font-extrabold bg-pink-100 text-pink-700 px-2.5 py-1 rounded-full">1 משתתפות</span>
                     </div>
                 </div>
-                <div id="leaderboardList" class="space-y-2 max-h-96 overflow-y-auto pr-1">
-                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition bg-amber-100/95 border-2 border-amber-400 shadow-xs">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="font-black text-base w-7 text-center shrink-0">🥇</span>
-                            <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="font-extrabold text-slate-800 text-sm sm:text-base truncate">אפרת</span>
-                                    <span class="text-[10px] bg-amber-500 text-white px-2 py-0.5 rounded-full font-bold">את</span>
-                                    <span class="inline-flex items-center gap-1 text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>מחוברת עכשיו</span>
-                                    <button type="button" data-action="delete-me" class="text-[11px] bg-rose-100 hover:bg-rose-200 text-rose-700 px-2 py-0.5 rounded-full font-bold transition cursor-pointer" title="מחקי את השם שלי מהלוח">🗑️ מחקי</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="font-black text-amber-600 text-sm sm:text-base shrink-0 mr-2">0 🪙</div>
-                    </div>
-                </div>
+                <div id="leaderboardList" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
             </div>
 
-            <!-- Legend / Guide -->
             <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
                 <div>
                     <h3 class="text-lg sm:text-xl font-black text-amber-700 mb-3 flex items-center gap-2">
@@ -485,7 +494,6 @@
                         </div>
                     </div>
 
-                    <!-- Friendly Bonus Characters Box -->
                     <div class="bg-emerald-50/90 rounded-2xl p-3 border border-emerald-200 mb-3">
                         <div class="text-xs font-black text-emerald-800 mb-1.5">💖 מפגש חברותי (+10 נקודות בונוס בלי להיפסל!):</div>
                         <div class="flex flex-wrap gap-1.5 text-xs font-extrabold text-emerald-800">
@@ -494,15 +502,17 @@
                         </div>
                     </div>
 
-                    <!-- Regular Obstacles Box -->
                     <div class="bg-slate-50/90 rounded-2xl p-3 border border-slate-200">
                         <div class="text-xs font-black text-slate-800 mb-1.5">🚧 מכשולים שצריך לקפוץ מעליהם — לכל אחת צבע ייחודי:</div>
                         <div class="flex flex-wrap gap-1.5 text-xs font-extrabold">
                             <span style="background:#fae8ff;color:#c026d3;border-color:#e879f9" class="px-2.5 py-1 rounded-full border font-black">🕵️‍♀️ דבי — מגלה את השידוך!</span>
                             <span style="background:#fee2e2;color:#dc2626;border-color:#fca5a5" class="px-2.5 py-1 rounded-full border">👩‍💼 המנהלת ציפורה (אדום)</span>
                             <span style="background:#e0e7ff;color:#4f46e5;border-color:#a5b4fc" class="px-2.5 py-1 rounded-full border">📋 הסגנית מוריה (אינדיגו)</span>
-                            <span style="background:#e0f2fe;color:#0284c7;border-color:#7dd3fc" class="px-2.5 py-1 rounded-full border">📚 המורה יעל (תכלת)</span>
+                            <span style="background:#e0f2fe;color:#0284c7;border-color:#7dd3fc" class="px-2.5 py-1 rounded-full border font-black">📚 יעלי — את מבררת אם משו יתקדם על הבחור שבברו</span>
                             <span style="background:#ffedd5;color:#ea580c;border-color:#fdba74" class="px-2.5 py-1 rounded-full border">✏️ המורה ילין (כתום)</span>
+                            <span style="background:#ede9fe;color:#7c3aed;border-color:#c4b5fd" class="px-2.5 py-1 rounded-full border font-black">🌟 זהבי פרימן (סגול)</span>
+                            <span style="background:#fce7f3;color:#db2777;border-color:#f9a8d4" class="px-2.5 py-1 rounded-full border font-black">🎶 יפי — אופס נתקעת בחרוז מהשיר</span>
+                            <span style="background:#cffafe;color:#0891b2;border-color:#67e8f9" class="px-2.5 py-1 rounded-full border font-black">📸 נחמי — צריך תמונת רזומה יותר יפה!</span>
                             <span style="background:#ffe4e6;color:#e11d48;border-color:#fda4af" class="px-2.5 py-1 rounded-full border">🤵🏻 בניה מתגעגע ❤️ (ורוד-אדום)</span>
                             <span style="background:#ccfbf1;color:#0d9488;border-color:#5eead4" class="px-2.5 py-1 rounded-full border">💐 אמא של בניה (טורקיז)</span>
                             <span style="background:#fef9c3;color:#ca8a04;border-color:#fde047" class="px-2.5 py-1 rounded-full border">🥳 חברה מתרגשת (צהוב)</span>
@@ -527,16 +537,12 @@
                 </button>
             </div>
 
-            <!-- Live Typing Indicator Banner -->
             <div id="liveTypingBanner" class="hidden mb-3 px-4 py-2 rounded-2xl bg-pink-100/90 border border-pink-300 text-pink-800 text-xs sm:text-sm font-extrabold flex items-center gap-2 animate-pulse">
                 <span>✍️</span>
                 <span id="liveTypingText">מישהי כותבת ברכה עכשיו...</span>
             </div>
 
-            <div id="wishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-96 overflow-y-auto pr-1">
-                    <div class="col-span-full text-center text-sm text-slate-400 py-8 bg-white/60 rounded-2xl border border-pink-100">
-                        עדיין לא נכתבו ברכות — לחצי על 'כתבי ברכה לאלישבע' והיי הראשונה לברך! 💌
-                    </div></div>
+            <div id="wishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-96 overflow-y-auto pr-1"></div>
         </section>
 
         <!-- Copyright Footer -->
@@ -548,15 +554,14 @@
 
     </div>
 
-    <!-- Self-Contained Game, 10 Illustrated Scenes & Multi-Device Sync Engine -->
+    <!-- Self-Contained Game, 10 Illustrated Scenes, Suspense Stage Music & Multi-Device Sync Engine -->
     <script>
-        // Pre-configured Firebase URL (stays empty until configured & exported)
         const EMBEDDED_FIREBASE_URL = "https://elisheva-game-21b2d-default-rtdb.firebaseio.com";
 
         // ==========================================
         // 1. CONFIGURATION & 10 STAGES DEFINITION
         // ==========================================
-        const GOAL_COINS = 20000000;
+        const GOAL_COINS = 5000000;
         const WEDDING_DATE = new Date("2027-03-15T19:00:00+02:00").getTime();
         const ONLINE_THRESHOLD_MS = 45000;
         const TYPING_THRESHOLD_MS = 12000;
@@ -566,24 +571,26 @@
 
         const LEVELS = [
             { level: 1, name: "בכיתה", icon: "🏫", minCoins: 0, speedMult: 1.12, groundMain: "#78350f", groundTop: "#fbbf24" },
-            { level: 2, name: "במגמת מחשבים", icon: "💻", minCoins: 1200, speedMult: 1.26, groundMain: "#0f172a", groundTop: "#38bdf8" },
-            { level: 3, name: "במדרגות של הסמינר", icon: "🪜", minCoins: 3000, speedMult: 1.40, groundMain: "#334155", groundTop: "#cbd5e1" },
-            { level: 4, name: "בחצר הסמינר בהפסקה", icon: "🌳", minCoins: 5500, speedMult: 1.54, groundMain: "#14532d", groundTop: "#4ade80" },
-            { level: 5, name: "בבית של אלישבע", icon: "🏡", minCoins: 8500, speedMult: 1.68, groundMain: "#92400e", groundTop: "#fcd34d" },
-            { level: 6, name: "בחדר עם מרים (התאומה!)", icon: "👯‍♀️", minCoins: 12000, speedMult: 1.82, groundMain: "#9d174d", groundTop: "#f9a8d4" },
-            { level: 7, name: "קניות וסידורים לחתונה", icon: "🛍️", minCoins: 16500, speedMult: 1.96, groundMain: "#581c87", groundTop: "#d8b4fe" },
-            { level: 8, name: "מדידות והכנות אחרונות", icon: "👗", minCoins: 22000, speedMult: 2.10, groundMain: "#831843", groundTop: "#fbcfe8" },
-            { level: 9, name: "בדרך לאולם", icon: "🚗", minCoins: 29000, speedMult: 2.25, groundMain: "#1e1b4b", groundTop: "#f59e0b" },
-            { level: 10, name: "מתחת לחופה (רמת אלופות!)", icon: "💒", minCoins: 38000, speedMult: 2.42, groundMain: "#881337", groundTop: "#fde047" }
+            { level: 2, name: "במגמת מחשבים", icon: "💻", minCoins: 600, speedMult: 1.26, groundMain: "#0f172a", groundTop: "#38bdf8" },
+            { level: 3, name: "במדרגות של הסמינר", icon: "🪜", minCoins: 1500, speedMult: 1.40, groundMain: "#334155", groundTop: "#cbd5e1" },
+            { level: 4, name: "בחצר הסמינר בהפסקה", icon: "🌳", minCoins: 2750, speedMult: 1.54, groundMain: "#14532d", groundTop: "#4ade80" },
+            { level: 5, name: "בבית של אלישבע", icon: "🏡", minCoins: 4250, speedMult: 1.68, groundMain: "#92400e", groundTop: "#fcd34d" },
+            { level: 6, name: "בחדר עם מרים (התאומה!)", icon: "👯‍♀️", minCoins: 6000, speedMult: 1.82, groundMain: "#9d174d", groundTop: "#f9a8d4" },
+            { level: 7, name: "קניות וסידורים לחתונה", icon: "🛍️", minCoins: 8250, speedMult: 1.96, groundMain: "#581c87", groundTop: "#d8b4fe" },
+            { level: 8, name: "מדידות והכנות אחרונות", icon: "👗", minCoins: 11000, speedMult: 2.10, groundMain: "#831843", groundTop: "#fbcfe8" },
+            { level: 9, name: "בדרך לאולם", icon: "🚗", minCoins: 14500, speedMult: 2.25, groundMain: "#1e1b4b", groundTop: "#f59e0b" },
+            { level: 10, name: "מתחת לחופה (רמת אלופות!)", icon: "💒", minCoins: 19000, speedMult: 2.42, groundMain: "#881337", groundTop: "#fde047" }
         ];
 
-        // Obstacles: Efrat Gueta and Miriam (the twin) give +10 bonus points instead of ending the run!
         const OBSTACLE_TYPES = [
             { label: "דבי — מגלה את השידוך", shortTag: "דבי • מגלה את השידוך!", icon: "🕵️‍♀️", color: "#c026d3", bg: "#fae8ff", isBonus: false },
             { label: "המנהלת ציפורה", shortTag: "המנהלת ציפורה • הנהלה", icon: "👩‍💼", color: "#dc2626", bg: "#fee2e2", isBonus: false },
             { label: "הסגנית מוריה", shortTag: "הסגנית מוריה • סגנית", icon: "📋", color: "#4f46e5", bg: "#e0e7ff", isBonus: false },
-            { label: "המורה יעל", shortTag: "המורה יעל • מורה", icon: "📚", color: "#0284c7", bg: "#e0f2fe", isBonus: false },
+            { label: "יעלי — את מבררת אם משו יתקדם על הבחור שבברו", shortTag: "יעלי • מבררת על הבחור שבברו", icon: "📚", color: "#0284c7", bg: "#e0f2fe", isBonus: false },
             { label: "המורה ילין", shortTag: "המורה ילין • מורה", icon: "✏️", color: "#ea580c", bg: "#ffedd5", isBonus: false },
+            { label: "זהבי פרימן", shortTag: "זהבי פרימן • מכשול", icon: "🌟", color: "#7c3aed", bg: "#ede9fe", isBonus: false },
+            { label: "יפי — אופס נתקעת בחרוז מהשיר", shortTag: "יפי • אופס נתקעת בחרוז מהשיר", icon: "🎶", color: "#db2777", bg: "#fce7f3", isBonus: false },
+            { label: "נחמי — צריך תמונת רזומה יותר יפה!", shortTag: "נחמי • צריך תמונת רזומה יותר יפה!", icon: "📸", color: "#0891b2", bg: "#cffafe", isBonus: false },
             { label: "בניה מתגעגע ❤️", shortTag: "בניה • חתן מתגעגע", icon: "🤵🏻", color: "#e11d48", bg: "#ffe4e6", isBonus: false },
             { label: "אמא של בניה", shortTag: "אמא של בניה • משפחה", icon: "💐", color: "#0d9488", bg: "#ccfbf1", isBonus: false },
             { label: "חברה מתרגשת", shortTag: "חברה מתרגשת • כיתה", icon: "🥳", color: "#ca8a04", bg: "#fef9c3", isBonus: false },
@@ -610,8 +617,20 @@
         };
 
         // ==========================================
-        // 2. HELPERS (ESCAPE, CONFETTI, WEB AUDIO, TOAST)
+        // 2. HELPERS, STAGE SUSPENSE MUSIC & WEB AUDIO
         // ==========================================
+        let audioCtx = null;
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
         function escapeHtml(str) {
             return String(str || "")
                 .replace(/&/g, "&amp;")
@@ -636,113 +655,340 @@
             }
         }
 
-        function playApplauseAndFireworksSound() {
-            if (!state.soundEnabled) return;
-            try {
-                if (!audioCtx) {
-                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                    if (AudioContextClass) audioCtx = new AudioContextClass();
+        // Dynamic Stage Suspense Music Engine (escalates tempo, tension intervals, filter & heartbeat per level 1..10)
+        class StageSuspenseMusic {
+            constructor() {
+                this.isPlaying = false;
+                this.level = 1;
+                this.step = 0;
+                this.timer = null;
+            }
+
+            // Stage-specific suspense profiles (BPM, base notes in Hz, tension motif, wave & intensity)
+            getStageProfile(lvl) {
+                const clamped = Math.min(10, Math.max(1, lvl));
+                // Base root steps up slightly as tension rises, with minor 2nd (x1.0595) & tritone (x1.4142) suspense accents
+                const profiles = {
+                    1:  { bpm: 104, wave: "triangle", filterFreq: 420,  pulseVol: 0.055, heartbeat: false, arp: false, notes: [110.0, 110.0, 130.81, 123.47] },
+                    2:  { bpm: 114, wave: "triangle", filterFreq: 560,  pulseVol: 0.062, heartbeat: false, arp: false, notes: [110.0, 130.81, 116.54, 130.81] },
+                    3:  { bpm: 124, wave: "sawtooth", filterFreq: 680,  pulseVol: 0.055, heartbeat: true,  arp: false, notes: [110.0, 116.54, 130.81, 116.54] },
+                    4:  { bpm: 134, wave: "sawtooth", filterFreq: 840,  pulseVol: 0.062, heartbeat: true,  arp: false, notes: [116.54, 116.54, 164.81, 123.47] },
+                    5:  { bpm: 144, wave: "sawtooth", filterFreq: 1020, pulseVol: 0.068, heartbeat: true,  arp: true,  notes: [123.47, 130.81, 174.61, 123.47] },
+                    6:  { bpm: 154, wave: "sawtooth", filterFreq: 1220, pulseVol: 0.072, heartbeat: true,  arp: true,  notes: [130.81, 138.59, 185.00, 130.81] },
+                    7:  { bpm: 164, wave: "sawtooth", filterFreq: 1450, pulseVol: 0.076, heartbeat: true,  arp: true,  notes: [138.59, 146.83, 196.00, 138.59] },
+                    8:  { bpm: 174, wave: "sawtooth", filterFreq: 1700, pulseVol: 0.080, heartbeat: true,  arp: true,  notes: [146.83, 155.56, 207.65, 146.83] },
+                    9:  { bpm: 184, wave: "sawtooth", filterFreq: 1980, pulseVol: 0.084, heartbeat: true,  arp: true,  notes: [155.56, 164.81, 220.00, 155.56] },
+                    10: { bpm: 196, wave: "sawtooth", filterFreq: 2350, pulseVol: 0.090, heartbeat: true,  arp: true,  notes: [164.81, 174.61, 233.08, 174.61] }
+                };
+                return profiles[clamped];
+            }
+
+            start(level = 1) {
+                this.level = level;
+                this.step = 0;
+                if (!state.soundEnabled) {
+                    this.isPlaying = false;
+                    return;
                 }
-                if (!audioCtx) return;
-                if (audioCtx.state === "suspended") audioCtx.resume();
+                ensureAudioContext();
+                clearTimeout(this.timer);
+                this.isPlaying = true;
+                this.loop();
+            }
 
-                const now = audioCtx.currentTime;
-                const duration = 4.2;
+            setLevel(newLevel) {
+                this.level = newLevel;
+                // Subtle tension riser swell when leveling up
+                if (state.soundEnabled && this.isPlaying) {
+                    this.playLevelTensionRiser(newLevel);
+                }
+            }
 
-                // Synthesize crowd applause using filtered noise bursts + clapping envelope
-                const bufferSize = Math.floor(audioCtx.sampleRate * duration);
-                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            stop() {
+                this.isPlaying = false;
+                clearTimeout(this.timer);
+            }
+
+            syncWithSoundToggle() {
+                if (!state.soundEnabled) {
+                    clearTimeout(this.timer);
+                } else if (this.isPlaying && game && game.running) {
+                    clearTimeout(this.timer);
+                    this.loop();
+                }
+            }
+
+            playLevelTensionRiser(lvl) {
+                const ctxNow = ensureAudioContext();
+                if (!ctxNow) return;
+                try {
+                    const now = ctxNow.currentTime;
+                    const osc = ctxNow.createOscillator();
+                    const gain = ctxNow.createGain();
+                    const startFreq = 180 + lvl * 18;
+                    const endFreq = startFreq * (1.12 + lvl * 0.02);
+
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(startFreq, now);
+                    osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.35);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(0.08, now + 0.12);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+
+                    osc.connect(gain);
+                    gain.connect(ctxNow.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.38);
+                } catch (e) {}
+            }
+
+            playSuspenseNote(freq, stepDur, profile) {
+                const ctxNow = ensureAudioContext();
+                if (!ctxNow) return;
+                try {
+                    const now = ctxNow.currentTime;
+                    const osc = ctxNow.createOscillator();
+                    const filter = ctxNow.createBiquadFilter();
+                    const gain = ctxNow.createGain();
+
+                    osc.type = profile.wave;
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    filter.type = "lowpass";
+                    filter.frequency.setValueAtTime(profile.filterFreq, now);
+                    filter.Q.setValueAtTime(2.5 + (this.level * 0.35), now);
+
+                    const noteLen = Math.max(0.06, stepDur * 0.82);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(profile.pulseVol, now + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + noteLen);
+
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(ctxNow.destination);
+
+                    osc.start(now);
+                    osc.stop(now + noteLen + 0.01);
+
+                    // High suspense string/pluck accent on higher stages
+                    if (profile.arp && this.step % 2 === 1) {
+                        const hiOsc = ctxNow.createOscillator();
+                        const hiGain = ctxNow.createGain();
+                        hiOsc.type = "triangle";
+                        // Minor second / suspense upper note
+                        const hiFreq = this.level >= 8 ? freq * 2.828 : freq * 2.0;
+                        hiOsc.frequency.setValueAtTime(hiFreq, now);
+
+                        hiGain.gain.setValueAtTime(0.001, now);
+                        hiGain.gain.linearRampToValueAtTime(0.022 + this.level * 0.002, now + 0.01);
+                        hiGain.gain.exponentialRampToValueAtTime(0.0005, now + noteLen * 0.7);
+
+                        hiOsc.connect(hiGain);
+                        hiGain.connect(ctxNow.destination);
+                        hiOsc.start(now);
+                        hiOsc.stop(now + noteLen * 0.75);
+                    }
+                } catch (e) {}
+            }
+
+            playHeartbeatPulse() {
+                const ctxNow = ensureAudioContext();
+                if (!ctxNow) return;
+                try {
+                    const now = ctxNow.currentTime;
+                    const thumpVol = Math.min(0.14, 0.055 + this.level * 0.008);
+                    const beats = this.level >= 7 ? [0, 0.14] : [0];
+
+                    beats.forEach((offset) => {
+                        const osc = ctxNow.createOscillator();
+                        const gain = ctxNow.createGain();
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(72 + this.level * 2, now + offset);
+                        osc.frequency.exponentialRampToValueAtTime(32, now + offset + 0.11);
+
+                        gain.gain.setValueAtTime(0.001, now + offset);
+                        gain.gain.linearRampToValueAtTime(thumpVol, now + offset + 0.015);
+                        gain.gain.exponentialRampToValueAtTime(0.0008, now + offset + 0.12);
+
+                        osc.connect(gain);
+                        gain.connect(ctxNow.destination);
+                        osc.start(now + offset);
+                        osc.stop(now + offset + 0.13);
+                    });
+                } catch (e) {}
+            }
+
+            loop() {
+                if (!this.isPlaying || !game.running) return;
+                if (!state.soundEnabled) {
+                    this.timer = setTimeout(() => this.loop(), 250);
+                    return;
+                }
+
+                const profile = this.getStageProfile(this.level);
+                // Eighth-note step interval in seconds
+                const stepDuration = (60 / profile.bpm) / 2;
+                const freq = profile.notes[this.step % profile.notes.length];
+
+                this.playSuspenseNote(freq, stepDuration, profile);
+
+                if (profile.heartbeat && this.step % 4 === 0) {
+                    this.playHeartbeatPulse();
+                }
+
+                this.step++;
+                this.timer = setTimeout(() => this.loop(), stepDuration * 1000);
+            }
+        }
+
+        const stageMusic = new StageSuspenseMusic();
+
+        let weddingMusicTimers = [];
+        function stopWeddingMusic() {
+            weddingMusicTimers.forEach(id => clearTimeout(id));
+            weddingMusicTimers = [];
+        }
+
+        function playFestiveWeddingSymphony() {
+            if (!state.soundEnabled) return;
+            stageMusic.stop();
+            stopWeddingMusic();
+            try {
+                const ctxNow = ensureAudioContext();
+                if (!ctxNow) return;
+
+                const now = ctxNow.currentTime;
+                const duration = 7.5;
+
+                const bufferSize = Math.floor(ctxNow.sampleRate * duration);
+                const noiseBuffer = ctxNow.createBuffer(1, bufferSize, ctxNow.sampleRate);
                 const output = noiseBuffer.getChannelData(0);
                 for (let i = 0; i < bufferSize; i++) {
-                    const t = i / audioCtx.sampleRate;
-                    const clapMod = 0.55 + 0.45 * Math.sin(t * 42) * Math.cos(t * 67 + 1.3);
+                    const t = i / ctxNow.sampleRate;
+                    const clapMod = 0.5 + 0.5 * Math.sin(t * 38) * Math.cos(t * 61 + 1.1);
                     output[i] = (Math.random() * 2 - 1) * clapMod;
                 }
 
-                const whiteNoise = audioCtx.createBufferSource();
+                const whiteNoise = ctxNow.createBufferSource();
                 whiteNoise.buffer = noiseBuffer;
 
-                const bandpass = audioCtx.createBiquadFilter();
+                const bandpass = ctxNow.createBiquadFilter();
                 bandpass.type = "bandpass";
-                bandpass.frequency.setValueAtTime(1150, now);
-                bandpass.Q.setValueAtTime(0.85, now);
+                bandpass.frequency.setValueAtTime(1180, now);
+                bandpass.Q.setValueAtTime(0.8, now);
 
-                const applauseGain = audioCtx.createGain();
+                const applauseGain = ctxNow.createGain();
                 applauseGain.gain.setValueAtTime(0.01, now);
-                applauseGain.gain.linearRampToValueAtTime(0.32, now + 0.35);
-                applauseGain.gain.setValueAtTime(0.28, now + 3.0);
+                applauseGain.gain.linearRampToValueAtTime(0.28, now + 0.4);
+                applauseGain.gain.setValueAtTime(0.22, now + 5.8);
                 applauseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
                 whiteNoise.connect(bandpass);
                 bandpass.connect(applauseGain);
-                applauseGain.connect(audioCtx.destination);
+                applauseGain.connect(ctxNow.destination);
                 whiteNoise.start(now);
                 whiteNoise.stop(now + duration);
 
-                // Add celebratory fanfare + firework booms
-                const fanfare = [523.25, 659.25, 783.99, 1046.5];
-                fanfare.forEach((freq, idx) => {
-                    setTimeout(() => playTone(freq, "triangle", 0.35, 0.16), idx * 140);
+                const melody = [
+                    { f: 523.25, d: 0.16, t: 0.0, type: "triangle" },
+                    { f: 659.25, d: 0.16, t: 0.18, type: "triangle" },
+                    { f: 783.99, d: 0.16, t: 0.36, type: "triangle" },
+                    { f: 1046.50, d: 0.45, t: 0.54, type: "triangle" },
+
+                    { f: 523.25, d: 0.22, t: 1.15, type: "sine" },
+                    { f: 659.25, d: 0.22, t: 1.40, type: "sine" },
+                    { f: 783.99, d: 0.32, t: 1.65, type: "sine" },
+                    { f: 783.99, d: 0.22, t: 2.02, type: "sine" },
+                    { f: 880.00, d: 0.22, t: 2.27, type: "sine" },
+                    { f: 783.99, d: 0.22, t: 2.52, type: "sine" },
+                    { f: 698.46, d: 0.22, t: 2.77, type: "sine" },
+                    { f: 659.25, d: 0.38, t: 3.02, type: "sine" },
+
+                    { f: 587.33, d: 0.22, t: 3.55, type: "sine" },
+                    { f: 698.46, d: 0.22, t: 3.80, type: "sine" },
+                    { f: 880.00, d: 0.32, t: 4.05, type: "sine" },
+                    { f: 880.00, d: 0.22, t: 4.42, type: "sine" },
+                    { f: 987.77, d: 0.22, t: 4.67, type: "sine" },
+                    { f: 880.00, d: 0.22, t: 4.92, type: "sine" },
+                    { f: 783.99, d: 0.22, t: 5.17, type: "sine" },
+                    { f: 1046.50, d: 0.55, t: 5.42, type: "triangle" },
+
+                    { f: 523.25, d: 0.2, t: 6.10, type: "triangle" },
+                    { f: 659.25, d: 0.2, t: 6.25, type: "triangle" },
+                    { f: 783.99, d: 0.2, t: 6.40, type: "triangle" },
+                    { f: 1046.50, d: 0.75, t: 6.55, type: "triangle" }
+                ];
+
+                melody.forEach(note => {
+                    const tid = setTimeout(() => {
+                        playTone(note.f, note.type, note.d + 0.08, 0.18);
+                        playTone(note.f * 0.5, "triangle", note.d + 0.08, 0.09);
+                    }, note.t * 1000);
+                    weddingMusicTimers.push(tid);
                 });
-                [0.4, 1.3, 2.2, 3.1].forEach((sec) => {
-                    setTimeout(() => playTone(95, "sawtooth", 0.32, 0.18), sec * 1000);
+
+                [0.5, 1.8, 3.2, 4.6, 6.2].forEach((sec) => {
+                    const bId = setTimeout(() => playTone(88, "sawtooth", 0.35, 0.18), sec * 1000);
+                    weddingMusicTimers.push(bId);
                 });
             } catch (e) {}
         }
 
         let fireworksInterval = null;
         function launchGrandFireworksCelebration() {
-            playApplauseAndFireworksSound();
+            playFestiveWeddingSymphony();
             if (typeof confetti !== "function") return;
 
             const colors = ["#ec4899", "#f59e0b", "#fbbf24", "#38bdf8", "#a855f7", "#10b981", "#ffffff"];
             const fireBurst = () => {
                 confetti({
-                    particleCount: 95,
-                    startVelocity: 38,
+                    particleCount: 110,
+                    startVelocity: 42,
                     spread: 360,
-                    ticks: 90,
+                    ticks: 100,
                     zIndex: 9999,
-                    origin: { x: 0.15 + Math.random() * 0.7, y: 0.15 + Math.random() * 0.45 },
+                    origin: { x: 0.15 + Math.random() * 0.7, y: 0.12 + Math.random() * 0.45 },
                     colors
                 });
             };
+            const sideCannons = () => {
+                confetti({ particleCount: 55, angle: 60, spread: 65, origin: { x: 0, y: 0.75 }, zIndex: 9999, colors });
+                confetti({ particleCount: 55, angle: 120, spread: 65, origin: { x: 1, y: 0.75 }, zIndex: 9999, colors });
+            };
 
             fireBurst();
-            setTimeout(fireBurst, 350);
-            setTimeout(fireBurst, 750);
+            sideCannons();
+            setTimeout(fireBurst, 400);
+            setTimeout(sideCannons, 850);
 
             clearInterval(fireworksInterval);
             let rounds = 0;
             fireworksInterval = setInterval(() => {
                 rounds++;
                 fireBurst();
-                if (rounds >= 7) {
+                if (rounds % 2 === 0) sideCannons();
+                if (rounds >= 10) {
                     clearInterval(fireworksInterval);
                 }
-            }, 950);
+            }, 900);
         }
 
-        let audioCtx = null;
         function playTone(freq, type = "sine", duration = 0.12, vol = 0.14) {
             if (!state.soundEnabled) return;
             try {
-                if (!audioCtx) {
-                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                    if (AudioContextClass) audioCtx = new AudioContextClass();
-                }
-                if (!audioCtx) return;
-                if (audioCtx.state === "suspended") audioCtx.resume();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
+                const ctxNow = ensureAudioContext();
+                if (!ctxNow) return;
+                const osc = ctxNow.createOscillator();
+                const gain = ctxNow.createGain();
                 osc.type = type;
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.frequency.setValueAtTime(freq, ctxNow.currentTime);
+                gain.gain.setValueAtTime(vol, ctxNow.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctxNow.currentTime + duration);
                 osc.connect(gain);
-                gain.connect(audioCtx.destination);
+                gain.connect(ctxNow.destination);
                 osc.start();
-                osc.stop(audioCtx.currentTime + duration);
+                osc.stop(ctxNow.currentTime + duration);
             } catch (e) {}
         }
 
@@ -778,7 +1024,7 @@
         }
 
         // ==========================================
-        // 3. DATA & SYNC ENGINE (LOCAL + BROADCAST + OPTIONAL FIREBASE RTDB)
+        // 3. DATA & SYNC ENGINE
         // ==========================================
         let bc = null;
         try {
@@ -898,9 +1144,7 @@
                 }
                 checkForNewFriendWishes();
                 recalculateAndRenderAll();
-            } catch (e) {
-                // Silent retry on next poll
-            }
+            } catch (e) {}
         }
 
         function checkForNewFriendWishes() {
@@ -1052,7 +1296,6 @@
             }
         }
 
-        // Download pre-configured standalone HTML file for easy hosting
         function downloadConfiguredHtml() {
             const currentDoc = document.documentElement.outerHTML;
             const configuredDoc = "<!DOCTYPE html>\n" + currentDoc.replace(
@@ -1072,7 +1315,7 @@
         }
 
         // ==========================================
-        // 4. UI RENDERING (POT, LEADERBOARD, WISHES, LEVELS)
+        // 4. UI RENDERING
         // ==========================================
         function isPlayerOnline(player) {
             if (!player) return false;
@@ -1124,6 +1367,19 @@
 
             if (pot >= GOAL_COINS) {
                 document.getElementById("openCertPreviewBtn").classList.remove("hidden");
+                const topChampsEl = document.getElementById("certTopChampions");
+                if (topChampsEl) {
+                    const sortedChamps = Object.values(state.participantsMap || {})
+                        .filter(p => p && p.name)
+                        .sort((a, b) => (Number(b.coins) || 0) - (Number(a.coins) || 0))
+                        .slice(0, 3);
+                    if (sortedChamps.length) {
+                        const medals = ["🥇", "🥈", "🥉"];
+                        topChampsEl.innerHTML = sortedChamps.map((c, i) =>
+                            `<div class="flex justify-between items-center"><span>${medals[i]} ${escapeHtml(c.name)}</span><span class="text-amber-600 font-black">${formatNumber(c.coins)} 🪙</span></div>`
+                        ).join("");
+                    }
+                }
                 if (!state.celebratedMillion) {
                     state.celebratedMillion = true;
                     launchGrandFireworksCelebration();
@@ -1326,7 +1582,6 @@
             await removeMyNameFromBoard();
         });
 
-        // Cloud Sync Modal
         document.getElementById("openCloudModalBtn").addEventListener("click", () => {
             document.getElementById("firebaseUrlInput").value = state.firebaseUrl || "";
             document.getElementById("cloudModal").classList.remove("hidden");
@@ -1352,7 +1607,6 @@
         document.getElementById("downloadConfiguredBtn").addEventListener("click", downloadConfiguredHtml);
         document.getElementById("quickDownloadBtn").addEventListener("click", downloadConfiguredHtml);
 
-        // Daily Gift
         function getTodayKey() {
             const d = new Date();
             return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
@@ -1370,7 +1624,7 @@
                 btn.textContent = "המתנה היומית נאספה היום ✔️";
                 desc.textContent = `רצף כניסות: ${streak} ימים! חזרי מחר לעוד מתנה.`;
             } else {
-                const nextBonus = 5000 + Math.min(streak, 5) * 1000;
+                const nextBonus = 2500 + Math.min(streak, 5) * 500;
                 btn.disabled = false;
                 btn.textContent = `אספי ${formatNumber(nextBonus)} מטבעות חינם! 🪙`;
                 desc.textContent = streak > 0
@@ -1388,7 +1642,7 @@
             if (localStorage.getItem("elisheva_last_daily") === today) return;
 
             const streak = Number(localStorage.getItem("elisheva_streak") || 0) + 1;
-            const bonus = 5000 + Math.min(streak - 1, 5) * 1000;
+            const bonus = 2500 + Math.min(streak - 1, 5) * 500;
 
             localStorage.setItem("elisheva_last_daily", today);
             localStorage.setItem("elisheva_streak", String(streak));
@@ -1400,7 +1654,6 @@
             showToast(`קיבלת ${formatNumber(bonus)} מטבעות מתנה לקופה!`, "🎁");
         });
 
-        // Wishes Modal
         let typingThrottleTimer = null;
         function notifyTypingActivity() {
             const authorVal = document.getElementById("wishAuthorInput").value.trim() || state.playerName || "חברה";
@@ -1454,12 +1707,11 @@
             showToast("הברכה שלך פורסמה אונליין על הקיר של כולן! 💌", "🎉");
         });
 
-        // Share & Certificate
         function copyInviteText(extraText = "") {
             const inviteCode = "אלישבע2027";
             const shareText =
-                `💍 *משימת 20 המיליון של אלישבע ובניה!* 💍\n` +
-                `אלישבע ובניה מתחתנים ב-15.03.2027 וכל החברות מתגייסות יחד לאסוף 20,000,000 מטבעות!\n` +
+                `💍 *משימת 5 המיליון של אלישבע ובניה!* 💍\n` +
+                `אלישבע ובניה מתחתנים ב-15.03.2027 וכל החברות מתגייסות יחד לאסוף 5,000,000 מטבעות!\n` +
                 `${extraText}` +
                 `קוד ההזמנה למשחק: *${inviteCode}*\n` +
                 `היכנסי עכשיו, עברי את כל 10 השלבים ותוסיפי מטבעות לקופה! 👰🏻‍♀️🪙✨\n` +
@@ -1479,7 +1731,7 @@
         }
 
         document.getElementById("shareInviteBtn").addEventListener("click", () => copyInviteText());
-        document.getElementById("certShareBtn").addEventListener("click", () => copyInviteText(`🏆 *הגענו ליעד 20 המיליון של אלישבע ובניה!* 🏆\n`));
+        document.getElementById("certShareBtn").addEventListener("click", () => copyInviteText(`🏆 *הגענו ליעד 5 המיליון של אלישבע ובניה!* 🏆\n`));
         document.getElementById("openCertPreviewBtn").addEventListener("click", () => {
             document.getElementById("certificateModal").classList.remove("hidden");
             launchGrandFireworksCelebration();
@@ -1487,13 +1739,21 @@
         document.getElementById("replayFireworksBtn").addEventListener("click", () => {
             launchGrandFireworksCelebration();
         });
+        document.getElementById("playWeddingMusicBtn").addEventListener("click", () => {
+            playFestiveWeddingSymphony();
+        });
         document.getElementById("closeCertBtn").addEventListener("click", () => {
             document.getElementById("certificateModal").classList.add("hidden");
             clearInterval(fireworksInterval);
+            stopWeddingMusic();
         });
         document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
             state.soundEnabled = !state.soundEnabled;
             e.currentTarget.textContent = state.soundEnabled ? "🔊 צליל פעיל" : "🔇 מושתק";
+            if (!state.soundEnabled) {
+                stopWeddingMusic();
+            }
+            stageMusic.syncWithSoundToggle();
         });
 
         // ==========================================
@@ -1573,6 +1833,7 @@
                 game.currentLevel = detectedLevel;
                 const cfg = getLevelConfig(detectedLevel);
                 game.speed = game.baseSpeed * cfg.speedMult;
+                stageMusic.setLevel(detectedLevel);
                 playLevelUpSound();
                 spawnSparkles(bride.x + 20, bride.y + 20, "#fbbf24", 18);
 
@@ -1651,10 +1912,13 @@
             document.getElementById("runCoinsDisplay").textContent = "0";
             document.getElementById("startOverlay").classList.add("hidden");
             document.getElementById("gameOverOverlay").classList.add("hidden");
+
+            stageMusic.start(1);
         }
 
         async function endGame(hitObstacleLabel) {
             game.running = false;
+            stageMusic.stop();
             playHitSound();
             const earned = game.runCoins;
             const cfg = getLevelConfig(game.currentLevel);
@@ -1692,14 +1956,12 @@
             const scrollMed = (game.frame * game.speed * 0.55);
 
             if (lvl === 1) {
-                // STAGE 1: בכיתה (Deep warm twilight classroom so bright items pop)
                 const clsGrad = ctx.createLinearGradient(0, 0, 0, groundY);
                 clsGrad.addColorStop(0, "#1e293b");
                 clsGrad.addColorStop(1, "#334155");
                 ctx.fillStyle = clsGrad;
                 ctx.fillRect(0, 0, cw, groundY);
 
-                // Classroom windows
                 for (let wx = -150 + (scrollSlow % 260); wx < cw + 150; wx += 260) {
                     ctx.fillStyle = "#bae6fd";
                     roundRect(ctx, wx, 28, 70, 85, 8, true, false);
@@ -1712,7 +1974,6 @@
                     ctx.stroke();
                 }
 
-                // Green Chalkboard
                 const boardX = cw * 0.28;
                 const boardW = Math.min(260, cw * 0.44);
                 ctx.fillStyle = "#14532d";
@@ -1728,40 +1989,33 @@
                 ctx.font = "12px Heebo, sans-serif";
                 ctx.fillText("15.03.2027 ✨", boardX + boardW / 2, 94);
 
-                // Wooden desks silhouette in background
                 for (let dx = -120 + (scrollMed % 180); dx < cw + 120; dx += 180) {
                     ctx.fillStyle = "#d97706";
                     ctx.fillRect(dx, groundY - 36, 75, 8);
                     ctx.fillStyle = "#78350f";
                     ctx.fillRect(dx + 8, groundY - 28, 6, 28);
                     ctx.fillRect(dx + 60, groundY - 28, 6, 28);
-                    // Notebook
                     ctx.fillStyle = "#ec4899";
                     ctx.fillRect(dx + 22, groundY - 41, 24, 5);
                 }
             } else if (lvl === 2) {
-                // STAGE 2: במגמת מחשבים (Computer Lab with monitors & code)
                 ctx.fillStyle = "#0f172a";
                 ctx.fillRect(0, 0, cw, groundY);
 
-                // Glowing binary / code grid lines
                 ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
                 ctx.font = "bold 13px monospace";
                 ctx.textAlign = "left";
                 for (let cx = -160 + (scrollSlow % 200); cx < cw + 160; cx += 200) {
                     ctx.fillText("010110 BRIDE() 1010", cx, 42);
-                    ctx.fillText("if(wedding) coins+=10M;", cx + 20, 72);
+                    ctx.fillText("if(wedding) coins+=5M;", cx + 20, 72);
                     ctx.fillText("<html>💍</html>", cx + 10, 102);
                 }
 
-                // Computer Desks & Monitors
                 for (let mx = -140 + (scrollMed % 210); mx < cw + 140; mx += 210) {
-                    // Desk
                     ctx.fillStyle = "#334155";
                     ctx.fillRect(mx, groundY - 38, 110, 8);
                     ctx.fillRect(mx + 12, groundY - 30, 8, 30);
                     ctx.fillRect(mx + 90, groundY - 30, 8, 30);
-                    // Monitor stand & screen
                     ctx.fillStyle = "#64748b";
                     ctx.fillRect(mx + 48, groundY - 48, 14, 10);
                     ctx.fillStyle = "#0284c7";
@@ -1769,7 +2023,6 @@
                     ctx.strokeStyle = "#94a3b8";
                     ctx.lineWidth = 3;
                     roundRect(ctx, mx + 25, groundY - 86, 60, 40, 5, false, true);
-                    // Code bars on screen
                     ctx.fillStyle = "#4ade80";
                     ctx.fillRect(mx + 32, groundY - 76, 30, 3);
                     ctx.fillStyle = "#f472b6";
@@ -1778,14 +2031,11 @@
                     ctx.fillRect(mx + 32, groundY - 60, 22, 3);
                 }
             } else if (lvl === 3) {
-                // STAGE 3: במדרגות של הסמינר (Crowded Seminary Stairwell)
                 ctx.fillStyle = "#1e293b";
                 ctx.fillRect(0, 0, cw, groundY);
 
-                // Diagonal Staircase Structure & Railings
                 const stepPatternW = 240;
                 for (let sx = -stepPatternW + (scrollMed % stepPatternW); sx < cw + stepPatternW; sx += stepPatternW) {
-                    // Wall poster
                     ctx.fillStyle = "#fbcfe8";
                     roundRect(ctx, sx + 40, 35, 65, 50, 6, true, false);
                     ctx.fillStyle = "#be185d";
@@ -1794,14 +2044,12 @@
                     ctx.fillText("סמינר אקשטיין", sx + 72, 57);
                     ctx.fillText("מזל טוב! 🎓", sx + 72, 74);
 
-                    // Crowded ascending steps
                     for (let st = 0; st < 6; st++) {
                         const stepX = sx + st * 32;
                         const stepY = groundY - 18 - st * 18;
                         ctx.fillStyle = st % 2 === 0 ? "#cbd5e1" : "#94a3b8";
                         ctx.fillRect(stepX, stepY, 36, groundY - stepY);
                     }
-                    // Handrail
                     ctx.strokeStyle = "#475569";
                     ctx.lineWidth = 4;
                     ctx.beginPath();
@@ -1809,27 +2057,23 @@
                     ctx.lineTo(sx + 180, groundY - 155);
                     ctx.stroke();
 
-                    // Crowded students silhouettes on stairs
                     ctx.font = "22px sans-serif";
                     ctx.fillText("👧🏻", sx + 48, groundY - 40);
                     ctx.fillText("👩🏽", sx + 112, groundY - 76);
                     ctx.fillText("👧🏼", sx + 165, groundY - 110);
                 }
             } else if (lvl === 4) {
-                // STAGE 4: בחצר הסמינר בהפסקה (Synthetic Turf Courtyard with Trees)
                 const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
                 skyGrad.addColorStop(0, "#0c4a6e");
                 skyGrad.addColorStop(1, "#0369a1");
                 ctx.fillStyle = skyGrad;
                 ctx.fillRect(0, 0, cw, groundY);
 
-                // Bright Sun
                 ctx.fillStyle = "#fde047";
                 ctx.beginPath();
                 ctx.arc(cw - 65, 48, 26, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Clouds
                 ctx.fillStyle = "rgba(255,255,255,0.85)";
                 for (let cx = -100 + (scrollSlow % 250); cx < cw + 100; cx += 250) {
                     ctx.beginPath();
@@ -1839,12 +2083,9 @@
                     ctx.fill();
                 }
 
-                // Trees & Courtyard Benches
                 for (let tx = -150 + (scrollMed % 240); tx < cw + 150; tx += 240) {
-                    // Tree trunk
                     ctx.fillStyle = "#78350f";
                     ctx.fillRect(tx + 28, groundY - 95, 14, 95);
-                    // Lush tree canopy
                     ctx.fillStyle = "#16a34a";
                     ctx.beginPath();
                     ctx.arc(tx + 35, groundY - 105, 36, 0, Math.PI * 2);
@@ -1852,7 +2093,6 @@
                     ctx.arc(tx + 56, groundY - 90, 26, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Courtyard bench
                     ctx.fillStyle = "#d97706";
                     ctx.fillRect(tx + 95, groundY - 26, 65, 7);
                     ctx.fillRect(tx + 95, groundY - 40, 65, 6);
@@ -1861,7 +2101,6 @@
                     ctx.fillRect(tx + 148, groundY - 26, 5, 26);
                 }
 
-                // Synthetic Turf (דשא סינתטי) Texture on ground
                 ctx.fillStyle = "#16a34a";
                 ctx.fillRect(0, groundY - 6, cw, 12);
                 ctx.strokeStyle = "#86efac";
@@ -1873,23 +2112,19 @@
                     ctx.stroke();
                 }
             } else if (lvl === 5) {
-                // STAGE 5: בבית של אלישבע (Cozy Home Interior)
                 ctx.fillStyle = "#292524";
                 ctx.fillRect(0, 0, cw, groundY);
 
-                // Wallpaper vertical stripes
                 ctx.fillStyle = "rgba(251, 191, 36, 0.12)";
                 for (let wx = 0; wx < cw; wx += 40) {
                     ctx.fillRect(wx, 0, 16, groundY);
                 }
 
                 for (let hx = -180 + (scrollMed % 280); hx < cw + 180; hx += 280) {
-                    // Cozy Sofa
                     ctx.fillStyle = "#f472b6";
                     roundRect(ctx, hx + 20, groundY - 46, 105, 36, 10, true, false);
                     ctx.fillStyle = "#db2777";
                     roundRect(ctx, hx + 15, groundY - 32, 115, 24, 8, true, false);
-                    // Framed Home Picture
                     ctx.fillStyle = "#ffffff";
                     ctx.strokeStyle = "#d97706";
                     ctx.lineWidth = 4;
@@ -1897,7 +2132,6 @@
                     ctx.font = "20px sans-serif";
                     ctx.textAlign = "center";
                     ctx.fillText("🏡", hx + 74, 70);
-                    // Standing Lamp
                     ctx.fillStyle = "#78350f";
                     ctx.fillRect(hx + 155, groundY - 95, 5, 95);
                     ctx.fillStyle = "#fde047";
@@ -1910,23 +2144,19 @@
                     ctx.fill();
                 }
             } else if (lvl === 6) {
-                // STAGE 6: בחדר עם מרים (התאומה!) - Twin bedroom with Miriam sitting on the bed watching her!
                 const roomGrad = ctx.createLinearGradient(0, 0, 0, groundY);
                 roomGrad.addColorStop(0, "#3b0764");
                 roomGrad.addColorStop(1, "#500724");
                 ctx.fillStyle = roomGrad;
                 ctx.fillRect(0, 0, cw, groundY);
 
-                // Heart garland at top
                 ctx.font = "16px sans-serif";
                 ctx.textAlign = "center";
                 for (let gx = -60 + (scrollSlow % 90); gx < cw + 60; gx += 90) {
                     ctx.fillText("💕", gx, 28);
                 }
 
-                // Twin Bedroom Furniture + Miriam the Twin sitting on the bed watching Elisheva!
                 for (let bx = -220 + (scrollMed % 340); bx < cw + 220; bx += 340) {
-                    // Wardrobe
                     ctx.fillStyle = "#f9a8d4";
                     roundRect(ctx, bx + 20, groundY - 125, 65, 125, 6, true, false);
                     ctx.strokeStyle = "#db2777";
@@ -1936,47 +2166,38 @@
                     ctx.lineTo(bx + 52, groundY);
                     ctx.stroke();
 
-                    // Twin Bed
                     ctx.fillStyle = "#be185d";
-                    roundRect(ctx, bx + 115, groundY - 58, 12, 58, 4, true, false); // headboard
-                    roundRect(ctx, bx + 235, groundY - 40, 10, 40, 4, true, false); // footboard
+                    roundRect(ctx, bx + 115, groundY - 58, 12, 58, 4, true, false);
+                    roundRect(ctx, bx + 235, groundY - 40, 10, 40, 4, true, false);
                     ctx.fillStyle = "#ffffff";
-                    ctx.fillRect(bx + 127, groundY - 36, 108, 18); // mattress
+                    ctx.fillRect(bx + 127, groundY - 36, 108, 18);
                     ctx.fillStyle = "#ec4899";
-                    roundRect(ctx, bx + 150, groundY - 38, 85, 22, 6, true, false); // pink blanket
-                    // Pillow
+                    roundRect(ctx, bx + 150, groundY - 38, 85, 22, 6, true, false);
                     ctx.fillStyle = "#fef08a";
                     roundRect(ctx, bx + 129, groundY - 45, 24, 11, 5, true, false);
 
-                    // MIRIAM (THE TWIN SISTER!) SITTING ON THE BED WATCHING ELISHEVA RUN
                     const mx = bx + 178;
                     const my = groundY - 72;
-                    // Miriam's Hair
                     ctx.fillStyle = "#5c3a21";
                     ctx.beginPath();
                     ctx.arc(mx, my + 8, 12, 0, Math.PI * 2);
                     ctx.fill();
-                    // Miriam's Face
                     ctx.fillStyle = "#fde6d8";
                     ctx.beginPath();
                     ctx.arc(mx + 2, my + 9, 10, 0, Math.PI * 2);
                     ctx.fill();
-                    // Eyes looking toward Elisheva (right)
                     ctx.fillStyle = "#1e293b";
                     ctx.beginPath();
                     ctx.arc(mx + 6, my + 7, 1.8, 0, Math.PI * 2);
                     ctx.fill();
-                    // Smile
                     ctx.strokeStyle = "#e11d48";
                     ctx.lineWidth = 1.5;
                     ctx.beginPath();
                     ctx.arc(mx + 5, my + 11, 3, 0, Math.PI);
                     ctx.stroke();
-                    // Miriam's Dress/Shirt sitting on bed
                     ctx.fillStyle = "#a855f7";
                     roundRect(ctx, mx - 8, my + 19, 20, 20, 6, true, false);
 
-                    // Speech bubble above Miriam
                     ctx.fillStyle = "#ffffff";
                     ctx.strokeStyle = "#db2777";
                     ctx.lineWidth = 1.5;
@@ -1987,20 +2208,16 @@
                     ctx.fillText("מרים: רוצי אלישבע! 👯‍♀️", mx + 4, my - 15);
                 }
             } else if (lvl === 7) {
-                // STAGE 7: קניות וסידורים לחתונה (Bridal Shopping Street)
                 ctx.fillStyle = "#2e1065";
                 ctx.fillRect(0, 0, cw, groundY);
 
                 for (let sx = -200 + (scrollMed % 270); sx < cw + 200; sx += 270) {
-                    // Boutique storefront
                     ctx.fillStyle = "#ffffff";
                     ctx.strokeStyle = "#a855f7";
                     ctx.lineWidth = 3;
                     roundRect(ctx, sx + 20, groundY - 125, 160, 125, 10, true, true);
-                    // Awning
                     ctx.fillStyle = "#ec4899";
                     ctx.fillRect(sx + 15, groundY - 135, 170, 18);
-                    // Display window with bridal dress & shopping bags
                     ctx.fillStyle = "#fdf4ff";
                     ctx.fillRect(sx + 35, groundY - 102, 130, 72);
                     ctx.font = "28px sans-serif";
@@ -2008,12 +2225,10 @@
                     ctx.fillText("👗  🛍️  👠", sx + 100, groundY - 58);
                 }
             } else if (lvl === 8) {
-                // STAGE 8: מדידות והכנות אחרונות (Bridal Salon & Mirrors)
                 ctx.fillStyle = "#4c0519";
                 ctx.fillRect(0, 0, cw, groundY);
 
                 for (let bx = -180 + (scrollMed % 260); bx < cw + 180; bx += 260) {
-                    // Ornate Gold Oval Mirror
                     ctx.fillStyle = "#e0f2fe";
                     ctx.strokeStyle = "#f59e0b";
                     ctx.lineWidth = 5;
@@ -2022,21 +2237,18 @@
                     ctx.fill();
                     ctx.stroke();
 
-                    // Flower stand & sparkles
                     ctx.font = "26px sans-serif";
                     ctx.textAlign = "center";
                     ctx.fillText("💐", bx + 145, groundY - 35);
                     ctx.fillText("✨", bx + 115, groundY - 110);
                 }
             } else if (lvl === 9) {
-                // STAGE 9: בדרך לאולם (Twilight Festive Boulevard)
                 const nightGrad = ctx.createLinearGradient(0, 0, 0, groundY);
                 nightGrad.addColorStop(0, "#1e1b4b");
                 nightGrad.addColorStop(1, "#4c1d95");
                 ctx.fillStyle = nightGrad;
                 ctx.fillRect(0, 0, cw, groundY);
 
-                // Stars & Festive String Lights
                 ctx.fillStyle = "#fde047";
                 for (let lx = -60 + (scrollSlow % 80); lx < cw + 60; lx += 80) {
                     ctx.beginPath();
@@ -2044,7 +2256,6 @@
                     ctx.fill();
                 }
 
-                // Palm trees & Wedding Car
                 for (let px = -180 + (scrollMed % 260); px < cw + 180; px += 260) {
                     ctx.font = "44px sans-serif";
                     ctx.textAlign = "center";
@@ -2053,7 +2264,6 @@
                     ctx.fillText("🚘💐", px + 145, groundY - 8);
                 }
             } else {
-                // STAGE 10: מתחת לחופה (רמת אלופות!) - Grand Illuminated Chuppah
                 const hallGrad = ctx.createLinearGradient(0, 0, 0, groundY);
                 hallGrad.addColorStop(0, "#881337");
                 hallGrad.addColorStop(0.6, "#be123c");
@@ -2061,20 +2271,16 @@
                 ctx.fillStyle = hallGrad;
                 ctx.fillRect(0, 0, cw, groundY);
 
-                // Golden Chandeliers
                 for (let cx = -120 + (scrollSlow % 220); cx < cw + 120; cx += 220) {
                     ctx.font = "28px sans-serif";
                     ctx.textAlign = "center";
                     ctx.fillText("🕯️✨🕯️", cx + 60, 38);
                 }
 
-                // Grand Floral Chuppah Canopy
                 for (let hx = -200 + (scrollMed % 320); hx < cw + 200; hx += 320) {
-                    // Gold poles
                     ctx.fillStyle = "#fbbf24";
                     ctx.fillRect(hx + 30, groundY - 135, 6, 135);
                     ctx.fillRect(hx + 160, groundY - 135, 6, 135);
-                    // White & Gold Canopy
                     ctx.fillStyle = "#ffffff";
                     roundRect(ctx, hx + 20, groundY - 150, 156, 22, 10, true, false);
                     ctx.strokeStyle = "#f59e0b";
@@ -2087,7 +2293,6 @@
                 }
             }
 
-            // Ground Bar styled per stage
             const cfg = getLevelConfig(lvl);
             ctx.fillStyle = cfg.groundMain;
             ctx.fillRect(0, groundY, cw, ch - groundY);
@@ -2108,7 +2313,6 @@
             const cy = b.y;
             const bounce = b.y >= groundY - b.height - 1 ? Math.sin(game.frame * 0.3) * 2.5 : 0;
 
-            // Flowing Wedding Veil
             ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
             ctx.beginPath();
             ctx.moveTo(cx + 4, cy + 12 + bounce);
@@ -2116,7 +2320,6 @@
             ctx.quadraticCurveTo(cx + 22, cy + 48 + bounce, cx + 6, cy + 28 + bounce);
             ctx.fill();
 
-            // Wedding Dress
             ctx.fillStyle = "#ffffff";
             ctx.strokeStyle = "#f9a8d4";
             ctx.lineWidth = 2;
@@ -2129,39 +2332,29 @@
             ctx.fill();
             ctx.stroke();
 
-            // Gold Belt
             ctx.fillStyle = "#fbbf24";
             ctx.fillRect(cx - 9, cy + 34 + bounce, 18, 4);
 
-            const headCx = cx - 1;
-            const headCy = cy + 14 + bounce;
-            const headR = 13.5;
-
-            // Hair
             ctx.fillStyle = "#5c3a21";
             ctx.beginPath();
             ctx.arc(cx + 2, cy + 14 + bounce, 13, 0, Math.PI * 2);
             ctx.fill();
 
-            // Face
             ctx.fillStyle = "#fde6d8";
             ctx.beginPath();
             ctx.arc(cx - 2, cy + 15 + bounce, 11, 0, Math.PI * 2);
             ctx.fill();
 
-            // Eye
             ctx.fillStyle = "#1e293b";
             ctx.beginPath();
             ctx.arc(cx - 6, cy + 13 + bounce, 1.8, 0, Math.PI * 2);
             ctx.fill();
 
-            // Blush
             ctx.fillStyle = "#f472b6";
             ctx.beginPath();
             ctx.arc(cx - 4, cy + 17 + bounce, 2.5, 0, Math.PI * 2);
             ctx.fill();
 
-            // Golden Tiara
             ctx.fillStyle = "#f59e0b";
             ctx.beginPath();
             ctx.moveTo(cx - 9, cy + 5 + bounce);
@@ -2172,11 +2365,9 @@
             ctx.closePath();
             ctx.fill();
 
-            // Bouquet
             ctx.font = "16px sans-serif";
             ctx.fillText("💐", cx - 22, cy + 44 + bounce);
 
-            // Shoes
             const legSwing = Math.sin(game.frame * 0.35) * 6;
             ctx.fillStyle = "#ec4899";
             ctx.beginPath();
@@ -2225,7 +2416,6 @@
             const cy = item.y + item.size / 2 + hover;
             const radius = item.special ? 20 : 16;
 
-            // High-contrast glowing backdrop so bouquet & ring stand out sharply
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.fillStyle = item.icon === "💍"
@@ -2257,204 +2447,4 @@
                 } else {
                     bride.y = groundY - bride.height;
                     bride.vy = 0;
-                    bride.jumpsLeft = 2;
-                }
-
-                game.nextObstacleTimer--;
-                if (game.nextObstacleTimer <= 0) {
-                    const type = OBSTACLE_TYPES[Math.floor(Math.random() * OBSTACLE_TYPES.length)];
-                    const obsH = 46 + Math.floor(Math.random() * 14);
-                    game.obstacles.push({
-                        x: -55,
-                        y: groundY - obsH,
-                        width: 44,
-                        height: obsH,
-                        type,
-                        collectedBonus: false
-                    });
-                    const minGap = Math.max(44, 96 - game.speed * 3.6);
-                    game.nextObstacleTimer = minGap + Math.floor(Math.random() * 40);
-                }
-
-                game.nextCoinTimer--;
-                if (game.nextCoinTimer <= 0) {
-                    const rand = Math.random();
-                    let item = { icon: "🪙", value: 15, special: false };
-                    if (rand > 0.95) item = { icon: "💍", value: 350, special: true };
-                    else if (rand > 0.86) item = { icon: "💐", value: 200, special: true };
-
-                    const heightOffset = Math.random() > 0.45 ? 115 : 48;
-                    game.collectibles.push({
-                        x: -35,
-                        y: groundY - heightOffset,
-                        size: 30,
-                        ...item
-                    });
-                    game.nextCoinTimer = 30 + Math.floor(Math.random() * 32);
-                }
-
-                for (let i = game.obstacles.length - 1; i >= 0; i--) {
-                    const obs = game.obstacles[i];
-                    obs.x += game.speed;
-
-                    const pad = 8;
-                    const collided =
-                        bride.x + pad < obs.x + obs.width - pad &&
-                        bride.x + bride.width - pad > obs.x + pad &&
-                        bride.y + pad < obs.y + obs.height - pad &&
-                        bride.y + bride.height - pad > obs.y + pad;
-
-                    if (collided) {
-                        if (obs.type.isBonus) {
-                            if (!obs.collectedBonus) {
-                                obs.collectedBonus = true;
-                                const bonusAmt = obs.type.bonusValue || 10;
-                                game.runCoins += bonusAmt;
-                                document.getElementById("runCoinsDisplay").textContent = formatNumber(game.runCoins);
-                                playCoinSound(true);
-                                spawnSparkles(obs.x + 22, obs.y + 15, "#10b981", 14);
-                                addFloatingText(obs.x + 22, obs.y - 35, `+${bonusAmt} בונוס חברות! 💖`, "#059669");
-                                updateLevelProgression();
-                            }
-                        } else {
-                            endGame(obs.type.label);
-                        }
-                    }
-
-                    if (obs.x > cw + 100) {
-                        game.obstacles.splice(i, 1);
-                    }
-                }
-
-                for (let i = game.collectibles.length - 1; i >= 0; i--) {
-                    const c = game.collectibles[i];
-                    c.x += game.speed;
-
-                    if (
-                        bride.x < c.x + c.size &&
-                        bride.x + bride.width > c.x &&
-                        bride.y < c.y + c.size &&
-                        bride.y + bride.height > c.y
-                    ) {
-                        game.runCoins += c.value;
-                        document.getElementById("runCoinsDisplay").textContent = formatNumber(game.runCoins);
-                        playCoinSound(c.special);
-                        spawnSparkles(c.x + 15, c.y + 15, c.special ? "#ec4899" : "#f59e0b", c.special ? 14 : 7);
-                        if (c.special) {
-                            addFloatingText(c.x + 15, c.y, `+${c.value} 🪙`, "#d97706");
-                        }
-                        game.collectibles.splice(i, 1);
-                        updateLevelProgression();
-                        continue;
-                    }
-
-                    if (c.x > cw + 60) {
-                        game.collectibles.splice(i, 1);
-                    }
-                }
-            }
-
-            game.collectibles.forEach(drawCollectible);
-            game.obstacles.forEach(drawObstacle);
-            drawBride(bride);
-
-            // Particles
-            for (let i = game.particles.length - 1; i >= 0; i--) {
-                const p = game.particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.life--;
-                ctx.fillStyle = p.color;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fill();
-                if (p.life <= 0) game.particles.splice(i, 1);
-            }
-
-            // Floating Bonus Texts
-            for (let i = game.floatingTexts.length - 1; i >= 0; i--) {
-                const ft = game.floatingTexts[i];
-                ft.y -= 1.1;
-                ft.life--;
-                ctx.save();
-                ctx.globalAlpha = Math.min(1, ft.life / 20);
-                ctx.font = "900 15px Heebo, sans-serif";
-                ctx.textAlign = "center";
-                ctx.fillStyle = "#ffffff";
-                ctx.strokeStyle = ft.color;
-                ctx.lineWidth = 4;
-                ctx.strokeText(ft.text, ft.x, ft.y);
-                ctx.fillStyle = ft.color;
-                ctx.fillText(ft.text, ft.x, ft.y);
-                ctx.restore();
-                if (ft.life <= 0) game.floatingTexts.splice(i, 1);
-            }
-
-            requestAnimationFrame(updateAndDraw);
-        }
-
-        // ==========================================
-        // 8. EVENT LISTENERS & BOOTSTRAP
-        // ==========================================
-        document.getElementById("startGameBtn").addEventListener("click", startGame);
-        document.getElementById("playAgainBtn").addEventListener("click", startGame);
-        document.getElementById("roundShareBtn").addEventListener("click", () => {
-            copyInviteText(`צברתי בסיבוב האחרון *${formatNumber(game.runCoins)} מטבעות* לקופה המשותפת! 🪙\n`);
-        });
-
-        canvas.addEventListener("pointerdown", (e) => {
-            e.preventDefault();
-            jumpBride();
-        });
-
-        window.addEventListener("keydown", (e) => {
-            if (e.code === "Space" || e.code === "ArrowUp") {
-                const activeTag = document.activeElement ? document.activeElement.tagName : "";
-                if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
-                e.preventDefault();
-                if (game.running) {
-                    jumpBride();
-                } else if (!document.getElementById("startOverlay").classList.contains("hidden")) {
-                    startGame();
-                } else if (!document.getElementById("gameOverOverlay").classList.contains("hidden")) {
-                    startGame();
-                }
-            }
-        });
-
-        setInterval(() => {
-            if (state.playerName) sendHeartbeat(true);
-            renderLeaderboardAndOnlineStrip();
-            renderLiveTypingBanner();
-        }, 12000);
-
-        setInterval(() => {
-            if (state.firebaseUrl) pollCloudData();
-        }, 5000);
-
-        window.addEventListener("beforeunload", () => {
-            sendHeartbeat(false);
-            setWishTypingStatus(false);
-        });
-
-        // Bootstrap
-        loadSavedSettings();
-        loadFromLocalStorage();
-        resizeCanvas();
-        resetBridePosition();
-        renderLevelsMapStrip(1);
-        setupPlayerIdentity();
-        recalculateAndRenderAll();
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-        requestAnimationFrame(updateAndDraw);
-
-        if (state.playerName) {
-            registerOrUpdateParticipant(state.playerName, 0);
-        }
-        if (state.firebaseUrl) {
-            pollCloudData();
-        }
-    </script>
-
-</body></html>
+                    bride.jumps
