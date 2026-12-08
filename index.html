@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>משימת המיליון של אלישבע ובניה 💍</title>
+    <title>משימת 10 10 המיליון של אלישבע ובניה 💍</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Heebo & Rubik -->
@@ -143,14 +143,14 @@
         </div>
     </div>
 
-    <!-- Victory / 1,000,000 Certificate Modal -->
+    <!-- Victory / 10,000,000 Certificate Modal -->
     <div id="certificateModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-gradient-to-b from-amber-50 via-white to-pink-50 border-4 border-amber-400 rounded-3xl p-6 sm:p-8 max-w-lg w-full text-center shadow-2xl relative">
             <button type="button" id="closeCertBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-pink-100 text-pink-700 font-bold hover:bg-pink-200 cursor-pointer">✕</button>
             <div class="text-5xl mb-2">👑💍🥂</div>
             <div class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs mb-2">תעודת הוקרה רשמית</div>
             <h2 class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-amber-600 mb-3">
-                הגענו למיליון מטבעות!
+                הגענו ל-10,000,000 מטבעות!
             </h2>
             <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4 font-medium">
                 לכבוד החתונה של <strong>אלישבע ובניה</strong> ב-<strong>15.03.2027</strong>,<br>
@@ -160,9 +160,14 @@
                 <div class="text-xs text-slate-500 font-bold">סך הקופה המשותפת שנאספה</div>
                 <div id="certTotalCoins" class="text-3xl font-black text-amber-600 mt-1">0 🪙</div>
             </div>
-            <button type="button" id="certShareBtn" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base shadow-lg transition cursor-pointer">
-                שתפי את הניצחון עם החברות 📲
-            </button>
+            <div class="flex flex-col gap-2">
+                <button type="button" id="replayFireworksBtn" class="w-full py-2.5 rounded-2xl gold-gradient text-white font-black text-sm shadow-md hover:scale-[1.02] transition cursor-pointer">
+                    🎆 הפעילי שוב זיקוקים ומחיאות כפיים! 👏
+                </button>
+                <button type="button" id="certShareBtn" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base shadow-lg transition cursor-pointer">
+                    שתפי את הניצחון עם החברות 📲
+                </button>
+            </div>
         </div>
     </div>
 
@@ -249,10 +254,10 @@
             </div>
 
             <h1 class="text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-l from-pink-600 via-rose-500 to-amber-600 mb-2">
-                משימת המיליון של אלישבע ובניה 💍
+                משימת 10 10 המיליון של אלישבע ובניה 💍
             </h1>
             <p class="text-slate-700 font-bold text-sm sm:text-lg max-w-3xl mx-auto leading-snug bg-amber-50/90 px-4 py-2.5 rounded-2xl border border-amber-200/80">
-                "אלישבע ובניה מתחתנים! כל החברות מתגייסות יחד למשימת המיליון — אוספות מטבעות באהבה עד היום הגדול!"
+                "אלישבע ובניה מתחתנים! כל החברות מתגייסות יחד למשימת 10 10 המיליון — אוספות מטבעות באהבה עד היום הגדול!"
             </p>
 
             <!-- Live Countdown to 15.03.2027 -->
@@ -289,11 +294,11 @@
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
                             קופה משותפת אונליין לכל החברות
                         </span>
-                        <h2 class="text-lg sm:text-xl font-black text-slate-800 mt-1">היעד לחתונה: 1,000,000 מטבעות 🪙</h2>
+                        <h2 class="text-lg sm:text-xl font-black text-slate-800 mt-1">היעד לחתונה: 10,000,000 מטבעות 🪙</h2>
                     </div>
                     <div class="text-left">
                         <div id="sharedPotCount" class="text-2xl sm:text-3xl font-black text-amber-600">0</div>
-                        <div class="text-xs font-bold text-slate-500">מתוך 1,000,000 (<span id="potPercentText">0.0%</span>)</div>
+                        <div class="text-xs font-bold text-slate-500">מתוך 10,000,000 (<span id="potPercentText">0.0%</span>)</div>
                     </div>
                 </div>
 
@@ -357,8 +362,13 @@
                         <span id="myTotalContributionDisplay" class="font-black text-base text-pink-700">0</span>
                     </div>
                 </div>
-                <div class="text-[11px] sm:text-xs font-bold text-slate-500">
-                    לחיצה / רווח לקפיצה כפולה ⬆️⬆️ | מרים ואפרת = +10 בונוס! 💖
+                <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold text-slate-600">
+                    <label for="bridePhotoInput" class="px-2.5 py-1 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-800 font-extrabold border border-pink-300 cursor-pointer transition">
+                        📷 תמונת הכלה לראש
+                    </label>
+                    <input type="file" id="bridePhotoInput" accept="image/*" class="hidden">
+                    <button type="button" id="clearBridePhotoBtn" class="hidden px-2 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold border border-slate-300 cursor-pointer transition" title="הסרת תמונת הכלה">✕</button>
+                    <span>לחיצה / רווח לקפיצה כפולה ⬆️⬆️</span>
                 </div>
             </div>
 
@@ -491,15 +501,16 @@
 
                     <!-- Regular Obstacles Box -->
                     <div class="bg-rose-50/80 rounded-2xl p-3 border border-rose-200">
-                        <div class="text-xs font-black text-rose-800 mb-1.5">🚧 מכשולים שצריך לקפוץ מעליהם:</div>
-                        <div class="flex flex-wrap gap-1.5 text-xs font-bold text-rose-700">
-                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">המנהלת ציפורה</span>
-                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">הסגנית מוריה</span>
-                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">המורה יעל</span>
-                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">המורה ילין</span>
-                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">בניה מתגעגע ❤️</span>
-                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">אמא של בניה</span>
-                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">חברה מתרגשת</span>
+                        <div class="text-xs font-black text-rose-800 mb-1.5">🚧 מכשולים שצריך לקפוץ מעליהם (מי כל אחת?):</div>
+                        <div class="flex flex-wrap gap-1.5 text-xs font-bold text-rose-800">
+                            <span class="bg-pink-100 px-2.5 py-1 rounded-full border border-pink-300 font-black">🕵️‍♀️ דבי — מגלה את השידוך!</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">👩‍💼 המנהלת ציפורה (הנהלה)</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">📋 הסגנית מוריה (הנהלה)</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">📚 המורה יעל (מורה)</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">✏️ המורה ילין (מורה)</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">🤵🏻 בניה מתגעגע ❤️ (החתן)</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">💐 אמא של בניה (משפחה)</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-rose-200">🥳 חברה מתרגשת (מהכיתה)</span>
                         </div>
                     </div>
                 </div>
@@ -550,7 +561,7 @@
         // ==========================================
         // 1. CONFIGURATION & 10 STAGES DEFINITION
         // ==========================================
-        const GOAL_COINS = 1000000;
+        const GOAL_COINS = 10000000;
         const WEDDING_DATE = new Date("2027-03-15T19:00:00+02:00").getTime();
         const ONLINE_THRESHOLD_MS = 45000;
         const TYPING_THRESHOLD_MS = 12000;
@@ -573,15 +584,16 @@
 
         // Obstacles: Efrat Gueta and Miriam (the twin) give +10 bonus points instead of ending the run!
         const OBSTACLE_TYPES = [
-            { label: "המנהלת ציפורה", icon: "👩‍💼", color: "#be123c", bg: "#ffe4e6", isBonus: false },
-            { label: "הסגנית מוריה", icon: "📋", color: "#9333ea", bg: "#f3e8ff", isBonus: false },
-            { label: "המורה יעל", icon: "📚", color: "#0369a1", bg: "#e0f2fe", isBonus: false },
-            { label: "המורה ילין", icon: "✏️", color: "#b45309", bg: "#fef3c7", isBonus: false },
-            { label: "בניה מתגעגע ❤️", icon: "🤵🏻", color: "#e11d48", bg: "#ffe4e6", isBonus: false },
-            { label: "אמא של בניה", icon: "💐", color: "#047857", bg: "#d1fae5", isBonus: false },
-            { label: "חברה מתרגשת", icon: "🥳", color: "#d97706", bg: "#fef3c7", isBonus: false },
-            { label: "אפרת גואטה (+10!)", icon: "💃🏻", color: "#059669", bg: "#d1fae5", isBonus: true, bonusValue: 10 },
-            { label: "מרים התאומה (+10!)", icon: "👯‍♀️", color: "#059669", bg: "#d1fae5", isBonus: true, bonusValue: 10 }
+            { label: "דבי — מגלה את השידוך", shortTag: "דבי • מגלה את השידוך", icon: "🕵️‍♀️", color: "#be185d", bg: "#fce7f3", isBonus: false },
+            { label: "המנהלת ציפורה", shortTag: "המנהלת ציפורה • סמינר", icon: "👩‍💼", color: "#be123c", bg: "#ffe4e6", isBonus: false },
+            { label: "הסגנית מוריה", shortTag: "הסגנית מוריה • סמינר", icon: "📋", color: "#7e22ce", bg: "#f3e8ff", isBonus: false },
+            { label: "המורה יעל", shortTag: "המורה יעל • מורה", icon: "📚", color: "#0369a1", bg: "#e0f2fe", isBonus: false },
+            { label: "המורה ילין", shortTag: "המורה ילין • מורה", icon: "✏️", color: "#b45309", bg: "#fef3c7", isBonus: false },
+            { label: "בניה מתגעגע ❤️", shortTag: "בניה • החתן המתגעגע", icon: "🤵🏻", color: "#e11d48", bg: "#ffe4e6", isBonus: false },
+            { label: "אמא של בניה", shortTag: "אמא של בניה • חמות לעתיד", icon: "💐", color: "#047857", bg: "#d1fae5", isBonus: false },
+            { label: "חברה מתרגשת", shortTag: "חברה מתרגשת • מהכיתה", icon: "🥳", color: "#d97706", bg: "#fef3c7", isBonus: false },
+            { label: "אפרת גואטה (+10!)", shortTag: "אפרת גואטה • בונוס +10", icon: "💃🏻", color: "#059669", bg: "#d1fae5", isBonus: true, bonusValue: 10 },
+            { label: "מרים התאומה (+10!)", shortTag: "מרים התאומה • בונוס +10", icon: "👯‍♀️", color: "#059669", bg: "#d1fae5", isBonus: true, bonusValue: 10 }
         ];
 
         const sessionUid = "sess_" + Math.random().toString(36).slice(2, 10);
@@ -627,6 +639,93 @@
                     colors: ["#ec4899", "#f59e0b", "#fbbf24", "#ffffff"]
                 });
             }
+        }
+
+        function playApplauseAndFireworksSound() {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (!audioCtx) return;
+                if (audioCtx.state === "suspended") audioCtx.resume();
+
+                const now = audioCtx.currentTime;
+                const duration = 4.2;
+
+                // Synthesize crowd applause using filtered noise bursts + clapping envelope
+                const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    const t = i / audioCtx.sampleRate;
+                    const clapMod = 0.55 + 0.45 * Math.sin(t * 42) * Math.cos(t * 67 + 1.3);
+                    output[i] = (Math.random() * 2 - 1) * clapMod;
+                }
+
+                const whiteNoise = audioCtx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+
+                const bandpass = audioCtx.createBiquadFilter();
+                bandpass.type = "bandpass";
+                bandpass.frequency.setValueAtTime(1150, now);
+                bandpass.Q.setValueAtTime(0.85, now);
+
+                const applauseGain = audioCtx.createGain();
+                applauseGain.gain.setValueAtTime(0.01, now);
+                applauseGain.gain.linearRampToValueAtTime(0.32, now + 0.35);
+                applauseGain.gain.setValueAtTime(0.28, now + 3.0);
+                applauseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                whiteNoise.connect(bandpass);
+                bandpass.connect(applauseGain);
+                applauseGain.connect(audioCtx.destination);
+                whiteNoise.start(now);
+                whiteNoise.stop(now + duration);
+
+                // Add celebratory fanfare + firework booms
+                const fanfare = [523.25, 659.25, 783.99, 1046.5];
+                fanfare.forEach((freq, idx) => {
+                    setTimeout(() => playTone(freq, "triangle", 0.35, 0.16), idx * 140);
+                });
+                [0.4, 1.3, 2.2, 3.1].forEach((sec) => {
+                    setTimeout(() => playTone(95, "sawtooth", 0.32, 0.18), sec * 1000);
+                });
+            } catch (e) {}
+        }
+
+        let fireworksInterval = null;
+        function launchGrandFireworksCelebration() {
+            playApplauseAndFireworksSound();
+            if (typeof confetti !== "function") return;
+
+            const colors = ["#ec4899", "#f59e0b", "#fbbf24", "#38bdf8", "#a855f7", "#10b981", "#ffffff"];
+            const fireBurst = () => {
+                confetti({
+                    particleCount: 95,
+                    startVelocity: 38,
+                    spread: 360,
+                    ticks: 90,
+                    zIndex: 9999,
+                    origin: { x: 0.15 + Math.random() * 0.7, y: 0.15 + Math.random() * 0.45 },
+                    colors
+                });
+            };
+
+            fireBurst();
+            setTimeout(fireBurst, 350);
+            setTimeout(fireBurst, 750);
+
+            clearInterval(fireworksInterval);
+            let rounds = 0;
+            fireworksInterval = setInterval(() => {
+                rounds++;
+                fireBurst();
+                if (rounds >= 7) {
+                    clearInterval(fireworksInterval);
+                }
+            }, 950);
         }
 
         let audioCtx = null;
@@ -1032,7 +1131,7 @@
                 document.getElementById("openCertPreviewBtn").classList.remove("hidden");
                 if (!state.celebratedMillion) {
                     state.celebratedMillion = true;
-                    triggerConfetti();
+                    launchGrandFireworksCelebration();
                     document.getElementById("certificateModal").classList.remove("hidden");
                 }
             }
@@ -1364,8 +1463,8 @@
         function copyInviteText(extraText = "") {
             const inviteCode = "אלישבע2027";
             const shareText =
-                `💍 *משימת המיליון של אלישבע ובניה!* 💍\n` +
-                `אלישבע ובניה מתחתנים ב-15.03.2027 וכל החברות מתגייסות יחד לאסוף מיליון מטבעות!\n` +
+                `💍 *משימת 10 10 המיליון של אלישבע ובניה!* 💍\n` +
+                `אלישבע ובניה מתחתנים ב-15.03.2027 וכל החברות מתגייסות יחד לאסוף 10,000,000 מטבעות!\n` +
                 `${extraText}` +
                 `קוד ההזמנה למשחק: *${inviteCode}*\n` +
                 `היכנסי עכשיו, עברי את כל 10 השלבים ותוסיפי מטבעות לקופה! 👰🏻‍♀️🪙✨\n` +
@@ -1385,13 +1484,17 @@
         }
 
         document.getElementById("shareInviteBtn").addEventListener("click", () => copyInviteText());
-        document.getElementById("certShareBtn").addEventListener("click", () => copyInviteText(`🏆 *הגענו ליעד המיליון של אלישבע ובניה!* 🏆\n`));
+        document.getElementById("certShareBtn").addEventListener("click", () => copyInviteText(`🏆 *הגענו ליעד 10 המיליון של אלישבע ובניה!* 🏆\n`));
         document.getElementById("openCertPreviewBtn").addEventListener("click", () => {
             document.getElementById("certificateModal").classList.remove("hidden");
-            triggerConfetti();
+            launchGrandFireworksCelebration();
+        });
+        document.getElementById("replayFireworksBtn").addEventListener("click", () => {
+            launchGrandFireworksCelebration();
         });
         document.getElementById("closeCertBtn").addEventListener("click", () => {
             document.getElementById("certificateModal").classList.add("hidden");
+            clearInterval(fireworksInterval);
         });
         document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
             state.soundEnabled = !state.soundEnabled;
@@ -1652,7 +1755,7 @@
                 ctx.textAlign = "left";
                 for (let cx = -160 + (scrollSlow % 200); cx < cw + 160; cx += 200) {
                     ctx.fillText("010110 BRIDE() 1010", cx, 42);
-                    ctx.fillText("if(wedding) coins+=1M;", cx + 20, 72);
+                    ctx.fillText("if(wedding) coins+=10M;", cx + 20, 72);
                     ctx.fillText("<html>💍</html>", cx + 10, 102);
                 }
 
@@ -2035,29 +2138,49 @@
             ctx.fillStyle = "#fbbf24";
             ctx.fillRect(cx - 9, cy + 34 + bounce, 18, 4);
 
-            // Hair
-            ctx.fillStyle = "#5c3a21";
-            ctx.beginPath();
-            ctx.arc(cx + 2, cy + 14 + bounce, 13, 0, Math.PI * 2);
-            ctx.fill();
+            const headCx = cx - 1;
+            const headCy = cy + 14 + bounce;
+            const headR = 13.5;
 
-            // Face
-            ctx.fillStyle = "#fde6d8";
-            ctx.beginPath();
-            ctx.arc(cx - 2, cy + 15 + bounce, 11, 0, Math.PI * 2);
-            ctx.fill();
+            if (bridePhotoImg && bridePhotoReady) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(headCx, headCy, headR, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.clip();
+                ctx.drawImage(bridePhotoImg, headCx - headR, headCy - headR, headR * 2, headR * 2);
+                ctx.restore();
 
-            // Eye
-            ctx.fillStyle = "#1e293b";
-            ctx.beginPath();
-            ctx.arc(cx - 6, cy + 13 + bounce, 1.8, 0, Math.PI * 2);
-            ctx.fill();
+                ctx.strokeStyle = "#fbbf24";
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(headCx, headCy, headR, 0, Math.PI * 2);
+                ctx.stroke();
+            } else {
+                // Hair
+                ctx.fillStyle = "#5c3a21";
+                ctx.beginPath();
+                ctx.arc(cx + 2, cy + 14 + bounce, 13, 0, Math.PI * 2);
+                ctx.fill();
 
-            // Blush
-            ctx.fillStyle = "#f472b6";
-            ctx.beginPath();
-            ctx.arc(cx - 4, cy + 17 + bounce, 2.5, 0, Math.PI * 2);
-            ctx.fill();
+                // Face
+                ctx.fillStyle = "#fde6d8";
+                ctx.beginPath();
+                ctx.arc(cx - 2, cy + 15 + bounce, 11, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Eye
+                ctx.fillStyle = "#1e293b";
+                ctx.beginPath();
+                ctx.arc(cx - 6, cy + 13 + bounce, 1.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Blush
+                ctx.fillStyle = "#f472b6";
+                ctx.beginPath();
+                ctx.arc(cx - 4, cy + 17 + bounce, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
 
             // Golden Tiara
             ctx.fillStyle = "#f59e0b";
@@ -2098,18 +2221,21 @@
             ctx.textAlign = "center";
             ctx.fillText(obs.type.icon, obs.x + obs.width / 2, obs.y + obs.height / 2 + 10);
 
+            const tagText = obs.type.shortTag || obs.type.label;
             ctx.font = "bold 12px Heebo, sans-serif";
-            const textWidth = ctx.measureText(obs.type.label).width;
-            const badgeW = textWidth + 18;
-            const badgeH = 23;
+            const textWidth = ctx.measureText(tagText).width;
+            const badgeW = textWidth + 20;
+            const badgeH = 24;
             const badgeX = obs.x + obs.width / 2 - badgeW / 2;
-            const badgeY = obs.y - 31;
+            const badgeY = obs.y - 33;
 
+            ctx.fillStyle = "#0f172a";
+            roundRect(ctx, badgeX - 1, badgeY - 1, badgeW + 2, badgeH + 2, 11, true, false);
             ctx.fillStyle = obs.type.color;
             roundRect(ctx, badgeX, badgeY, badgeW, badgeH, 10, true, false);
 
             ctx.fillStyle = "#ffffff";
-            ctx.fillText(obs.type.label, obs.x + obs.width / 2, badgeY + 15);
+            ctx.fillText(tagText, obs.x + obs.width / 2, badgeY + 16);
             ctx.restore();
         }
 
@@ -2332,7 +2458,54 @@
             setWishTypingStatus(false);
         });
 
+        // Real Bride Photo Head Uploader & Persistence
+        const BRIDE_PHOTO_KEY = "elisheva_real_bride_head_v1";
+        const bridePhotoInput = document.getElementById("bridePhotoInput");
+        const clearBridePhotoBtn = document.getElementById("clearBridePhotoBtn");
+        let bridePhotoImg = new Image();
+        let bridePhotoReady = false;
+
+        bridePhotoImg.onload = () => {
+            bridePhotoReady = true;
+            clearBridePhotoBtn.classList.remove("hidden");
+        };
+
+        function loadSavedBridePhoto() {
+            try {
+                const savedSrc = localStorage.getItem(BRIDE_PHOTO_KEY);
+                if (savedSrc) {
+                    bridePhotoImg.src = savedSrc;
+                }
+            } catch (e) {}
+        }
+
+        bridePhotoInput.addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const dataUrl = ev.target && ev.target.result;
+                if (typeof dataUrl === "string") {
+                    bridePhotoReady = false;
+                    bridePhotoImg.src = dataUrl;
+                    try { localStorage.setItem(BRIDE_PHOTO_KEY, dataUrl); } catch (err) {}
+                    showToast("תמונת הכלה הועלתה לראש הדמות! 👰🏻‍♀️", "📷");
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        clearBridePhotoBtn.addEventListener("click", () => {
+            bridePhotoReady = false;
+            bridePhotoImg.src = "";
+            bridePhotoInput.value = "";
+            clearBridePhotoBtn.classList.add("hidden");
+            try { localStorage.removeItem(BRIDE_PHOTO_KEY); } catch (e) {}
+            showToast("הוחזרה דמות הכלה המאוירת", "✨");
+        });
+
         // Bootstrap
+        loadSavedBridePhoto();
         loadSavedSettings();
         loadFromLocalStorage();
         resizeCanvas();
